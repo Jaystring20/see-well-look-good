@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { MagnifyingGlass, Heart, User, SignOut, Gear, Sparkle, Camera, CaretDown } from "@phosphor-icons/react";
+import { MagnifyingGlass, Heart, User, SignOut, Gear, CaretDown, ArrowSquareOut } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { 
   DropdownMenu, 
@@ -15,34 +15,17 @@ import { hasAdminAccess } from "@/lib/permissions";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import mhLogo from "@/assets/mh-logo.png";
-import mhLogoGold from "@/assets/mh-logo-gold.png";
-
-// Highlighted feature links
-const highlightedLinks = [
-  {
-    name: "Style Quiz",
-    path: "/style-quiz",
-    icon: Sparkle,
-  },
-  {
-    name: "Virtual Try-On",
-    path: "/try-on",
-    icon: Camera,
-  },
-];
-
-// Eyewear dropdown items
-const eyewearLinks = [
-  { name: "Eyeglasses", path: "/eyewear?category=eyeglasses" },
-  { name: "Sunglasses", path: "/eyewear?category=sunglasses" },
-  { name: "All Eyewear", path: "/eyewear" },
-];
+import soteriaLogo from "@/assets/soteria-logo.png";
+import soteriaLogoGold from "@/assets/soteria-logo-gold.png";
 
 // Regular nav links
 const navLinks = [
-  { name: "Eye Exams", path: "/booking" },
-  { name: "Accessories", path: "/eyewear?category=accessories" },
+  { name: "Services", path: "/eye-care" },
+  { name: "Booking", path: "/booking" },
+  { name: "Branches", path: "/branches" },
+  { name: "About", path: "/about" },
+  { name: "Partners", path: "/partners" },
+  { name: "Contact", path: "/contact" },
 ];
 
 export const MainNav = () => {
@@ -71,73 +54,18 @@ export const MainNav = () => {
     }
   };
 
-  const isEyewearActive = location.pathname === "/eyewear" || 
-    location.search.includes("category=eyeglasses") || 
-    location.search.includes("category=sunglasses");
-
   return (
     <div className="bg-background border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <img src={mhLogo} alt="M&H Eyewear" className="h-12 w-auto dark:hidden" />
-            <img src={mhLogoGold} alt="M&H Eyewear" className="h-12 w-auto hidden dark:block" />
+            <img src={soteriaLogo} alt="Soteria Eye Clinic" className="h-12 w-auto dark:hidden" />
+            <img src={soteriaLogoGold} alt="Soteria Eye Clinic" className="h-12 w-auto hidden dark:block" />
           </Link>
 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-6">
-            {/* Highlighted Feature Links */}
-            {highlightedLinks.map((link) => {
-              const Icon = link.icon;
-              return (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  className={cn(
-                    "text-sm font-medium transition-smooth relative py-2 flex items-center gap-1.5",
-                    "text-accent hover:text-accent/80",
-                    location.pathname === link.path && "text-accent"
-                  )}
-                >
-                  <Icon weight="duotone" className="h-4 w-4" />
-                  {link.name}
-                  {location.pathname === link.path && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full" />
-                  )}
-                </Link>
-              );
-            })}
-
-            {/* Eyewear Dropdown */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  className={cn(
-                    "text-sm font-medium transition-smooth relative py-2 flex items-center gap-1 outline-none",
-                    "text-foreground/70 hover:text-foreground",
-                    isEyewearActive && "text-foreground"
-                  )}
-                >
-                  Eyewear
-                  <CaretDown weight="bold" className="h-3 w-3" />
-                  {isEyewearActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full" />
-                  )}
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="center" className="w-44 z-50 bg-popover">
-                {eyewearLinks.map((link) => (
-                  <DropdownMenuItem key={link.name} asChild>
-                    <Link to={link.path} className="cursor-pointer">
-                      {link.name}
-                    </Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            {/* Regular Nav Links */}
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -154,6 +82,17 @@ export const MainNav = () => {
                 )}
               </Link>
             ))}
+
+            {/* Eyewear by M&H - External link */}
+            <a
+              href="https://mheyewear.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium transition-smooth relative py-2 flex items-center gap-1 text-accent hover:text-accent/80"
+            >
+              Eyewear by M&H
+              <ArrowSquareOut weight="light" className="h-3.5 w-3.5" />
+            </a>
           </nav>
 
           {/* Icon Actions */}

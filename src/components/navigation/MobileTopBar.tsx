@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { List, X, Heart, Bag, Moon, Sun, MapPin, Phone, Info, Question, Sparkle, Camera, Gear, SignOut } from "@phosphor-icons/react";
+import { List, X, Heart, Bag, Moon, Sun, MapPin, Phone, Info, Question, Stethoscope, Calendar, Gear, SignOut, ArrowSquareOut } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
@@ -11,23 +11,23 @@ import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/hooks/useCart";
 import { cn } from "@/lib/utils";
-import mhLogo from "@/assets/mh-logo.png";
-import mhLogoGold from "@/assets/mh-logo-gold.png";
+import soteriaLogo from "@/assets/soteria-logo.png";
+import soteriaLogoGold from "@/assets/soteria-logo-gold.png";
 
 const menuItems = [{
-  name: "Style Quiz",
-  path: "/style-quiz",
-  icon: Sparkle,
+  name: "Our Services",
+  path: "/eye-care",
+  icon: Stethoscope,
   highlight: true,
-  description: "Find your perfect frames"
+  description: "Comprehensive eye care"
 }, {
-  name: "Virtual Try-On",
-  path: "/try-on",
-  icon: Camera,
+  name: "Book Appointment",
+  path: "/booking",
+  icon: Calendar,
   highlight: true,
-  description: "See frames on your face"
+  description: "Schedule your visit"
 }, {
-  name: "Find a Store",
+  name: "Find a Branch",
   path: "/branches",
   icon: MapPin,
   description: "Visit us in person"
@@ -47,31 +47,23 @@ const menuItems = [{
   icon: Question,
   description: "Common questions"
 }];
+
 export const MobileTopBar = () => {
   const [open, setOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
-  const {
-    user,
-    loading,
-    signOut,
-    isAuthenticated
-  } = useAuth();
-  const {
-    data: role
-  } = useUserRole();
-  const {
-    toast
-  } = useToast();
+  const { user, loading, signOut, isAuthenticated } = useAuth();
+  const { data: role } = useUserRole();
+  const { toast } = useToast();
   const navigate = useNavigate();
-  const {
-    cartItems
-  } = useCart();
+  const { cartItems } = useCart();
   const isStaff = hasAdminAccess(role ?? null);
   const cartCount = cartItems?.length || 0;
+
   useEffect(() => {
     const isDarkMode = document.documentElement.classList.contains('dark');
     setIsDark(isDarkMode);
   }, []);
+
   const toggleTheme = () => {
     const newIsDark = !isDark;
     setIsDark(newIsDark);
@@ -83,26 +75,20 @@ export const MobileTopBar = () => {
       localStorage.setItem('theme', 'light');
     }
   };
+
   const handleSignOut = async () => {
-    const {
-      error
-    } = await signOut();
+    const { error } = await signOut();
     if (error) {
-      toast({
-        title: "Error",
-        description: "Failed to sign out.",
-        variant: "destructive"
-      });
+      toast({ title: "Error", description: "Failed to sign out.", variant: "destructive" });
     } else {
-      toast({
-        title: "Signed Out",
-        description: "You have been signed out."
-      });
+      toast({ title: "Signed Out", description: "You have been signed out." });
       navigate("/");
       setOpen(false);
     }
   };
-  return <div className="lg:hidden bg-background/95 backdrop-blur-lg border-b border-border relative">
+
+  return (
+    <div className="lg:hidden bg-background/95 backdrop-blur-lg border-b border-border relative">
       <div className="flex justify-between items-center h-14 px-4">
         {/* Left: Hamburger Menu + Theme Toggle */}
         <div className="flex items-center gap-1">
@@ -116,7 +102,7 @@ export const MobileTopBar = () => {
               {/* Header */}
               <SheetHeader className="p-4 border-b border-border bg-primary">
                 <SheetTitle className="flex items-center justify-between">
-                  <img src={mhLogoGold} alt="M&H Eyewear" className="h-8 w-auto" />
+                  <img src={soteriaLogoGold} alt="Soteria Eye Clinic" className="h-8 w-auto" />
                   <SheetClose asChild>
                     <Button variant="ghost" size="icon" className="text-primary-foreground hover:bg-primary-foreground/10 -mr-2">
                       <X weight="light" className="h-5 w-5" />
@@ -128,63 +114,63 @@ export const MobileTopBar = () => {
               {/* Menu Items */}
               <nav className="flex-1 overflow-y-auto py-2">
                 {menuItems.map(item => {
-                const Icon = item.icon;
-                return <Link key={item.name} to={item.path} onClick={() => setOpen(false)} className={cn("flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted", item.highlight && "bg-accent/10")}>
-                      <Icon weight={item.highlight ? "duotone" : "light"} className={cn("h-5 w-5", item.highlight ? "text-accent" : "text-muted-foreground")} />
+                  const Icon = item.icon;
+                  return (
+                    <Link key={item.name} to={item.path} onClick={() => setOpen(false)} className={cn("flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted", item.highlight && "bg-primary/5")}>
+                      <Icon weight={item.highlight ? "duotone" : "light"} className={cn("h-5 w-5", item.highlight ? "text-primary" : "text-muted-foreground")} />
                       <div>
-                        <div className={cn("font-medium text-sm", item.highlight ? "text-accent" : "text-foreground")}>
+                        <div className={cn("font-medium text-sm", item.highlight ? "text-primary" : "text-foreground")}>
                           {item.name}
                         </div>
                         <p className="text-xs text-muted-foreground">{item.description}</p>
                       </div>
-                    </Link>;
-              })}
+                    </Link>
+                  );
+                })}
+
+                {/* M&H Eyewear external link */}
+                <a href="https://mheyewear.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted">
+                  <ArrowSquareOut weight="light" className="h-5 w-5 text-accent" />
+                  <div>
+                    <div className="font-medium text-sm text-accent">Eyewear by M&H</div>
+                    <p className="text-xs text-muted-foreground">Premium frames partner</p>
+                  </div>
+                </a>
               </nav>
 
               {/* Theme & Account Section */}
               <div className="border-t border-border p-4 space-y-3">
-                {/* Theme Toggle */}
                 <Button variant="outline" className="w-full justify-start" onClick={toggleTheme}>
-                  {isDark ? <>
-                      <Sun weight="light" className="h-4 w-4 mr-2" />
-                      Light Mode
-                    </> : <>
-                      <Moon weight="light" className="h-4 w-4 mr-2" />
-                      Dark Mode
-                    </>}
+                  {isDark ? <><Sun weight="light" className="h-4 w-4 mr-2" />Light Mode</> : <><Moon weight="light" className="h-4 w-4 mr-2" />Dark Mode</>}
                 </Button>
-
                 <Separator />
-
-                {/* Account */}
-                {!loading && (isAuthenticated ? <div className="space-y-2">
-                      {isStaff && <Button variant="outline" className="w-full justify-start" asChild>
-                          <Link to="/admin" onClick={() => setOpen(false)}>
-                            <Gear weight="light" className="h-4 w-4 mr-2" />
-                            Admin Panel
-                          </Link>
-                        </Button>}
-                      <Button variant="ghost" className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10" onClick={handleSignOut}>
-                        <SignOut weight="light" className="h-4 w-4 mr-2" />
-                        Sign Out
-                      </Button>
-                    </div> : <div className="space-y-2">
-                      <Button className="w-full" asChild>
-                        <Link to="/login" onClick={() => setOpen(false)}>
-                          Sign In
+                {!loading && (isAuthenticated ? (
+                  <div className="space-y-2">
+                    {isStaff && (
+                      <Button variant="outline" className="w-full justify-start" asChild>
+                        <Link to="/admin" onClick={() => setOpen(false)}>
+                          <Gear weight="light" className="h-4 w-4 mr-2" />Admin Panel
                         </Link>
                       </Button>
-                      <Button variant="outline" className="w-full" asChild>
-                        <Link to="/signup" onClick={() => setOpen(false)}>
-                          Create Account
-                        </Link>
-                      </Button>
-                    </div>)}
+                    )}
+                    <Button variant="ghost" className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10" onClick={handleSignOut}>
+                      <SignOut weight="light" className="h-4 w-4 mr-2" />Sign Out
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    <Button className="w-full" asChild>
+                      <Link to="/login" onClick={() => setOpen(false)}>Sign In</Link>
+                    </Button>
+                    <Button variant="outline" className="w-full" asChild>
+                      <Link to="/signup" onClick={() => setOpen(false)}>Create Account</Link>
+                    </Button>
+                  </div>
+                ))}
               </div>
             </SheetContent>
           </Sheet>
 
-          {/* Theme Toggle Icon - Visible on top bar */}
           <Button variant="ghost" size="icon" onClick={toggleTheme} className="text-foreground/70 hover:text-foreground">
             {isDark ? <Sun weight="light" className="h-5 w-5" /> : <Moon weight="light" className="h-5 w-5" />}
           </Button>
@@ -192,7 +178,7 @@ export const MobileTopBar = () => {
 
         {/* Logo - Centered */}
         <Link to="/" className="absolute left-1/2 -translate-x-1/2">
-          <img src={isDark ? mhLogoGold : mhLogo} alt="M&H Eyewear" className="h-9 w-auto" />
+          <img src={isDark ? soteriaLogoGold : soteriaLogo} alt="Soteria Eye Clinic" className="h-9 w-auto" />
         </Link>
 
         {/* Right Actions */}
@@ -205,12 +191,15 @@ export const MobileTopBar = () => {
           <Button variant="ghost" size="icon" asChild className="text-foreground/70 hover:text-foreground relative">
             <Link to="/checkout">
               <Bag weight="light" className="h-5 w-5" />
-              {cartCount > 0 && <span className="absolute -top-0.5 -right-0.5 h-4 w-4 rounded-full bg-accent text-[10px] font-medium flex items-center justify-center text-accent-foreground">
+              {cartCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 h-4 w-4 rounded-full bg-accent text-[10px] font-medium flex items-center justify-center text-accent-foreground">
                   {cartCount}
-                </span>}
+                </span>
+              )}
             </Link>
           </Button>
         </div>
       </div>
-    </div>;
+    </div>
+  );
 };
