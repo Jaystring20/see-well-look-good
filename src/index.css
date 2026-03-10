@@ -56,9 +56,9 @@ All colors MUST be HSL.
     --feature-border: 220 30% 25%;
 
     /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(210 85% 40%) 0%, hsl(210 85% 25%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(160 65% 35%) 0%, hsl(160 65% 22%) 100%);
     --gradient-gold: linear-gradient(135deg, hsl(45 100% 45%) 0%, hsl(45 100% 32%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 85% 98%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(160 65% 98%) 100%);
     --gradient-navy: linear-gradient(135deg, hsl(220 45% 12%) 0%, hsl(220 50% 8%) 100%);
     --gradient-navy-radial: radial-gradient(ellipse at top right, hsl(220 40% 18%) 0%, hsl(220 45% 10%) 100%);
 
