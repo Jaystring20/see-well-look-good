@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Glasses, ArrowRight } from "@phosphor-icons/react";
+import { Eyeglasses, ArrowRight } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import mhLogo from "@/assets/mh-logo.png";
 import mhLogoGold from "@/assets/mh-logo-gold.png";
