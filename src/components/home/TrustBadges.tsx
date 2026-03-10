@@ -1,4 +1,4 @@
-import { ShieldCheck, Stethoscope, Clock, HeartPulse } from "@phosphor-icons/react";
+import { ShieldCheck, Stethoscope, Clock, Heart } from "@phosphor-icons/react";
 
 const badges = [
   {
