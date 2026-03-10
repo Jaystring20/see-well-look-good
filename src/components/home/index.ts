@@ -4,3 +4,7 @@ export { QuickDiscovery } from "./QuickDiscovery";
 export { QuizPromo } from "./QuizPromo";
 export { VirtualTryOn } from "./VirtualTryOn";
 export { TrustBadges } from "./TrustBadges";
+export { ServicesOverview } from "./ServicesOverview";
+export { WhyChooseSoteria } from "./WhyChooseSoteria";
+export { BranchPreview } from "./BranchPreview";
+export { PartnershipBanner } from "./PartnershipBanner";

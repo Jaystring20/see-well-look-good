@@ -1,29 +1,29 @@
-import { Eye, Camera, Truck, ArrowCounterClockwise } from "@phosphor-icons/react";
+import { ShieldCheck, Stethoscope, Clock, Heart } from "@phosphor-icons/react";
 
 const badges = [
   {
-    icon: Eye,
-    title: "Free Eye Exams",
-    description: "Comprehensive tests at all locations",
-    highlight: "Save ₦15,000",
+    icon: ShieldCheck,
+    title: "Board-Certified Doctors",
+    description: "Experienced ophthalmologists & optometrists",
+    highlight: "Trusted",
   },
   {
-    icon: Camera,
-    title: "Virtual Try-On",
-    description: "See frames on your face instantly",
-    highlight: "AI-Powered",
+    icon: Stethoscope,
+    title: "Advanced Diagnostics",
+    description: "State-of-the-art diagnostic equipment",
+    highlight: "Precision",
   },
   {
-    icon: Truck,
-    title: "Free Shipping",
-    description: "On all orders over ₦50,000",
-    highlight: "2-3 Days",
+    icon: Clock,
+    title: "Same Day Exams",
+    description: "Walk-in appointments available",
+    highlight: "Convenient",
   },
   {
-    icon: ArrowCounterClockwise,
-    title: "Easy Returns",
-    description: "Hassle-free return policy",
-    highlight: "30 Days",
+    icon: Heart,
+    title: "Compassionate Care",
+    description: "Patient-first approach to eye health",
+    highlight: "Personal",
   },
 ];
 
@@ -38,10 +38,10 @@ export const TrustBadges = () => {
         {/* Section header */}
         <div className="text-center mb-14">
           <p className="text-primary font-medium uppercase tracking-widest text-sm mb-3 animate-fade-in-up">
-            Why Choose Us
+            Our Promise
           </p>
           <h2 className="text-3xl sm:text-4xl font-display font-semibold text-foreground animate-fade-in-up stagger-delay-1">
-            The Soteria & M&H Difference
+            Why Trust Soteria
           </h2>
         </div>
 
@@ -54,9 +54,9 @@ export const TrustBadges = () => {
                 className="group relative bg-card rounded-2xl p-6 border border-border hover:border-primary/30 card-3d-hover text-center animate-pop-in"
                 style={{ animationDelay: `${0.1 + index * 0.1}s` }}
               >
-                {/* Highlight badge with shimmer */}
+                {/* Highlight badge */}
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="inline-block px-3 py-1.5 rounded-full bg-accent text-accent-foreground text-xs font-semibold shadow-gold animate-float-gentle relative overflow-hidden">
+                  <span className="inline-block px-3 py-1.5 rounded-full bg-primary text-primary-foreground text-xs font-semibold shadow-sm relative overflow-hidden">
                     <span className="relative z-10">{badge.highlight}</span>
                     <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
                   </span>

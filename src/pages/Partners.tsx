@@ -5,12 +5,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Handshake, Eye, Glasses, Shield, Heart, Hospital } from "lucide-react";
-import soteriaLogo from "@/assets/soteria-logo.png";
+import mhLogo from "@/assets/mh-logo.png";
 
 const Partners = () => {
   useSEO({
-    title: "Our Partners – M&H Eyewear",
-    description: "M&H Eyewear partners with Soteria Eye Clinic and leading HMO providers to deliver comprehensive eye care across Nigeria.",
+    title: "Our Partners – Soteria Eye Clinic",
+    description: "Soteria Eye Clinic partners with M&H Eyewear and leading HMO providers to deliver comprehensive eye care across Nigeria.",
   });
 
   const hmoPartners = [
@@ -25,7 +25,6 @@ const Partners = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-
       <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           {/* Hero */}
@@ -38,79 +37,75 @@ const Partners = () => {
               Partners & Affiliations
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Together with our partners, we deliver world-class eye care and premium eyewear across Nigeria
+              Together with our partners, we deliver world-class eye care across Nigeria
             </p>
           </div>
 
-          {/* Strategic Partner — Soteria Eye Clinic */}
+          {/* Strategic Partner — M&H Eyewear */}
           <section className="mb-20">
             <div className="text-center mb-8">
               <h2 className="text-3xl font-display font-bold text-foreground mb-2">
-                Strategic Partner
+                Premium Eyewear Partner
               </h2>
               <p className="text-muted-foreground">
-                Clinical excellence powered by partnership
+                Designer frames and fashion eyewear through our strategic partnership
               </p>
             </div>
 
-            <Card className="overflow-hidden border-2 border-primary/20 bg-gradient-to-br from-secondary/50 to-background">
+            <Card className="overflow-hidden border-2 border-accent/20 bg-gradient-to-br from-secondary/50 to-background">
               <CardContent className="p-8 sm:p-12">
                 <div className="grid md:grid-cols-[200px_1fr] gap-8 items-center">
                   <div className="flex justify-center">
                     <div className="w-40 h-40 rounded-2xl bg-white shadow-lg flex items-center justify-center p-4">
-                      <img
-                        src={soteriaLogo}
-                        alt="Soteria Eye Clinic logo"
-                        className="w-full h-full object-contain"
-                      />
+                      <img src={mhLogo} alt="M&H Eyewear" className="w-full h-full object-contain" />
                     </div>
                   </div>
 
                   <div className="space-y-4">
                     <div className="flex items-center gap-3 flex-wrap">
                       <h3 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
-                        Soteria Eye Clinic
+                        M&H Eyewear
                       </h3>
-                      <Badge className="bg-primary text-primary-foreground">
+                      <Badge className="bg-accent text-accent-foreground">
                         Strategic Partner
                       </Badge>
                     </div>
 
                     <p className="text-muted-foreground leading-relaxed text-lg">
-                      Soteria Eye Clinic is our strategic clinical partner, providing comprehensive
-                      ophthalmic and optometric services across our shared branch network. With
-                      board-certified specialists and advanced diagnostic technology, Soteria brings
-                      15+ years of clinical excellence to our patients.
+                      M&H Eyewear is our premium eyewear partner, offering a curated collection of 
+                      designer frames and fashion eyewear. With AI-powered virtual try-on technology 
+                      and expert fitting services, M&H helps our patients find the perfect frames 
+                      after their Soteria eye exam.
                     </p>
 
                     <div className="grid sm:grid-cols-3 gap-4 pt-2">
                       <div className="flex items-start gap-2">
-                        <Eye className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                        <Glasses className="h-5 w-5 text-accent mt-0.5 shrink-0" />
                         <div>
-                          <p className="font-medium text-foreground text-sm">Comprehensive Eye Exams</p>
-                          <p className="text-xs text-muted-foreground">Full clinical diagnostics</p>
+                          <p className="font-medium text-foreground text-sm">Designer Frames</p>
+                          <p className="text-xs text-muted-foreground">Premium collection</p>
                         </div>
                       </div>
                       <div className="flex items-start gap-2">
-                        <Shield className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                        <Eye className="h-5 w-5 text-accent mt-0.5 shrink-0" />
                         <div>
-                          <p className="font-medium text-foreground text-sm">Specialist Consultations</p>
-                          <p className="text-xs text-muted-foreground">Board-certified doctors</p>
+                          <p className="font-medium text-foreground text-sm">Virtual Try-On</p>
+                          <p className="text-xs text-muted-foreground">AI-powered</p>
                         </div>
                       </div>
                       <div className="flex items-start gap-2">
-                        <Glasses className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                        <Shield className="h-5 w-5 text-accent mt-0.5 shrink-0" />
                         <div>
-                          <p className="font-medium text-foreground text-sm">Prescription Services</p>
-                          <p className="text-xs text-muted-foreground">Seamless lens fitting</p>
+                          <p className="font-medium text-foreground text-sm">Quality Guarantee</p>
+                          <p className="text-xs text-muted-foreground">Premium materials</p>
                         </div>
                       </div>
                     </div>
 
                     <div className="pt-2">
-                      <Button variant="outline" asChild>
-                        <a href="https://soteriaeyeclinic.com" target="_blank" rel="noopener noreferrer">
-                          Visit Soteria Eye Clinic →
+                      <Button variant="outline" asChild className="border-accent text-accent hover:bg-accent/10">
+                        <a href="https://mheyewear.com" target="_blank" rel="noopener noreferrer">
+                          Visit M&H Eyewear →
                         </a>
                       </Button>
                     </div>
@@ -123,11 +118,9 @@ const Partners = () => {
           {/* HMO Partners */}
           <section className="mb-20">
             <div className="text-center mb-8">
-              <h2 className="text-3xl font-display font-bold text-foreground mb-2">
-                HMO Partners
-              </h2>
+              <h2 className="text-3xl font-display font-bold text-foreground mb-2">HMO Partners</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                We accept plans from leading health maintenance organisations, making quality eye care accessible to more Nigerians
+                We accept plans from leading health maintenance organisations, making quality eye care accessible
               </p>
             </div>
 
@@ -143,9 +136,7 @@ const Partners = () => {
                         <h3 className="font-semibold text-foreground">{partner.name}</h3>
                         <div className="flex flex-wrap gap-1.5">
                           {partner.plans.map((plan) => (
-                            <Badge key={plan} variant="outline" className="text-xs">
-                              {plan}
-                            </Badge>
+                            <Badge key={plan} variant="outline" className="text-xs">{plan}</Badge>
                           ))}
                         </div>
                       </div>
@@ -158,9 +149,7 @@ const Partners = () => {
             <div className="text-center mt-8">
               <p className="text-sm text-muted-foreground">
                 Don't see your HMO listed?{" "}
-                <a href="/contact" className="text-primary underline hover:no-underline">
-                  Contact us
-                </a>{" "}
+                <a href="/contact" className="text-primary underline hover:no-underline">Contact us</a>{" "}
                 to check eligibility.
               </p>
             </div>
@@ -174,8 +163,8 @@ const Partners = () => {
                 Become a Partner
               </h2>
               <p className="text-muted-foreground max-w-xl mx-auto">
-                Interested in partnering with M&H Eyewear? We're always looking to expand our
-                network to bring quality eye care and eyewear to more people.
+                Interested in partnering with Soteria Eye Clinic? We're always looking to expand our 
+                network to bring quality eye care to more people.
               </p>
               <Button asChild>
                 <a href="/contact">Get in Touch</a>
@@ -184,7 +173,6 @@ const Partners = () => {
           </Card>
         </div>
       </div>
-
       <Footer />
     </div>
   );

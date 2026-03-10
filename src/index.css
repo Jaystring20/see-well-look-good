@@ -12,18 +12,18 @@ All colors MUST be HSL.
     --background: 0 0% 100%;
     --foreground: 210 25% 12%;
 
-    /* Soteria Blue - Medical Trust */
-    --soteria-blue: 210 85% 40%;
-    --soteria-blue-light: 210 85% 92%;
-    --soteria-blue-dark: 210 85% 25%;
+    /* Soteria Teal - Clinical Trust */
+    --soteria-teal: 160 65% 35%;
+    --soteria-teal-light: 160 65% 92%;
+    --soteria-teal-dark: 160 65% 22%;
 
-    /* M&H Gold - Luxury Accent */
+    /* M&H Gold - Partnership Accent */
     --mh-gold: 45 100% 45%;
     --mh-gold-light: 45 100% 90%;
     --mh-gold-dark: 45 100% 32%;
 
     /* Semantic Tokens */
-    --primary: 210 85% 40%;
+    --primary: 160 65% 35%;
     --primary-foreground: 0 0% 100%;
     
     --secondary: 210 20% 96%;
@@ -43,7 +43,7 @@ All colors MUST be HSL.
 
     --border: 210 20% 88%;
     --input: 210 20% 88%;
-    --ring: 210 85% 40%;
+    --ring: 160 65% 35%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
@@ -56,21 +56,21 @@ All colors MUST be HSL.
     --feature-border: 220 30% 25%;
 
     /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(210 85% 40%) 0%, hsl(210 85% 25%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(160 65% 35%) 0%, hsl(160 65% 22%) 100%);
     --gradient-gold: linear-gradient(135deg, hsl(45 100% 45%) 0%, hsl(45 100% 32%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 85% 98%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(160 65% 98%) 100%);
     --gradient-navy: linear-gradient(135deg, hsl(220 45% 12%) 0%, hsl(220 50% 8%) 100%);
     --gradient-navy-radial: radial-gradient(ellipse at top right, hsl(220 40% 18%) 0%, hsl(220 45% 10%) 100%);
 
     /* Shadows */
-    --shadow-sm: 0 2px 8px -2px hsl(210 85% 40% / 0.1);
-    --shadow-md: 0 4px 16px -4px hsl(210 85% 40% / 0.15);
-    --shadow-lg: 0 12px 32px -8px hsl(210 85% 40% / 0.2);
+    --shadow-sm: 0 2px 8px -2px hsl(160 65% 35% / 0.1);
+    --shadow-md: 0 4px 16px -4px hsl(160 65% 35% / 0.15);
+    --shadow-lg: 0 12px 32px -8px hsl(160 65% 35% / 0.2);
     --shadow-gold: 0 8px 24px -4px hsl(45 100% 45% / 0.3);
     --shadow-float: 0 20px 40px -12px hsl(220 50% 10% / 0.4);
     --shadow-card-hover: 0 24px 48px -12px hsl(220 50% 10% / 0.25);
     --shadow-glow-accent: 0 0 30px -5px hsl(45 100% 45% / 0.4);
-    --shadow-glow-primary: 0 0 30px -5px hsl(210 85% 40% / 0.4);
+    --shadow-glow-primary: 0 0 30px -5px hsl(160 65% 35% / 0.4);
 
     /* Animation Easing */
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -88,10 +88,10 @@ All colors MUST be HSL.
     --background: 220 25% 8%;
     --foreground: 210 20% 95%;
 
-    /* Soteria Blue - Brighter for dark mode visibility */
-    --soteria-blue: 210 90% 60%;
-    --soteria-blue-light: 210 50% 18%;
-    --soteria-blue-dark: 210 90% 75%;
+    /* Soteria Teal - Brighter for dark mode visibility */
+    --soteria-teal: 160 70% 55%;
+    --soteria-teal-light: 160 40% 18%;
+    --soteria-teal-dark: 160 70% 70%;
 
     /* M&H Gold - Warmer and more visible on dark */
     --mh-gold: 45 100% 55%;
@@ -99,7 +99,7 @@ All colors MUST be HSL.
     --mh-gold-dark: 45 100% 70%;
 
     /* Semantic Tokens - Optimized for contrast */
-    --primary: 210 90% 60%;
+    --primary: 160 70% 55%;
     --primary-foreground: 220 25% 8%;
     
     --secondary: 220 20% 14%;
@@ -119,17 +119,17 @@ All colors MUST be HSL.
 
     --border: 220 20% 18%;
     --input: 220 20% 18%;
-    --ring: 210 90% 60%;
+    --ring: 160 70% 55%;
 
     --destructive: 0 72% 55%;
     --destructive-foreground: 210 20% 95%;
 
     /* Enhanced shadows for dark mode */
     --shadow-glow-accent: 0 0 40px -5px hsl(45 100% 55% / 0.5);
-    --shadow-glow-primary: 0 0 40px -5px hsl(210 90% 60% / 0.5);
+    --shadow-glow-primary: 0 0 40px -5px hsl(160 70% 55% / 0.5);
 
     /* Gradients - Dark Mode */
-    --gradient-hero: linear-gradient(135deg, hsl(210 50% 20%) 0%, hsl(220 25% 8%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(160 40% 20%) 0%, hsl(220 25% 8%) 100%);
     --gradient-gold: linear-gradient(135deg, hsl(45 80% 35%) 0%, hsl(45 60% 20%) 100%);
     --gradient-subtle: linear-gradient(180deg, hsl(220 25% 12%) 0%, hsl(220 25% 8%) 100%);
 

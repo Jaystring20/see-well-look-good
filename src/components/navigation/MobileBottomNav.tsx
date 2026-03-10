@@ -1,13 +1,13 @@
 import { Link, useLocation } from "react-router-dom";
-import { House, Bag, Calendar, MagnifyingGlass, User } from "@phosphor-icons/react";
+import { House, Stethoscope, Calendar, MapPin, User } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { getIconWeight } from "@/components/ui/icon";
 
 const bottomNavItems = [
   { name: "Home", path: "/", icon: House },
-  { name: "Shop", path: "/eyewear", icon: Bag },
+  { name: "Services", path: "/eye-care", icon: Stethoscope },
   { name: "Book", path: "/booking", icon: Calendar },
-  { name: "Search", path: "/eyewear?search=true", icon: MagnifyingGlass },
+  { name: "Branches", path: "/branches", icon: MapPin },
   { name: "Account", path: "/dashboard", icon: User },
 ];
 

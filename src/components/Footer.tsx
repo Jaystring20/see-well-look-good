@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FacebookLogo, InstagramLogo, XLogo, Lock, Envelope, PaperPlaneTilt } from "@phosphor-icons/react";
+import { FacebookLogo, InstagramLogo, XLogo, Lock, Envelope, PaperPlaneTilt, ArrowSquareOut } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import mhLogo from "@/assets/mh-logo.png";
-import mhLogoGold from "@/assets/mh-logo-gold.png";
+import soteriaLogo from "@/assets/soteria-logo.png";
+import soteriaLogoGold from "@/assets/soteria-logo-gold.png";
 
 // Payment provider SVG logos
 const VisaLogo = () => (
@@ -28,7 +28,6 @@ const PaystackLogo = () => (
   </svg>
 );
 
-// Newsletter Banner Component
 const NewsletterBanner = () => {
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -37,15 +36,9 @@ const NewsletterBanner = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
-
     setIsSubmitting(true);
     await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    toast({
-      title: "Welcome to the family!",
-      description: "You've been added to our newsletter.",
-    });
-    
+    toast({ title: "Welcome!", description: "You've been added to our newsletter." });
     setEmail("");
     setIsSubmitting(false);
   };
@@ -54,22 +47,15 @@ const NewsletterBanner = () => {
     <div className="feature-navy py-10 lg:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-          {/* Text */}
           <div className="flex items-center gap-4">
             <div className="p-3 rounded-xl bg-white/5 border border-white/10">
               <Envelope weight="duotone" className="h-6 w-6 text-accent" />
             </div>
             <div>
-              <h3 className="text-lg lg:text-xl font-display font-semibold text-white">
-                Stay Updated
-              </h3>
-              <p className="text-white/60 text-sm">
-                Exclusive offers, new arrivals & eye care tips
-              </p>
+              <h3 className="text-lg lg:text-xl font-display font-semibold text-white">Stay Updated</h3>
+              <p className="text-white/60 text-sm">Eye care tips, health insights & clinic updates</p>
             </div>
           </div>
-
-          {/* Form */}
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 lg:w-auto w-full">
             <Input
               type="email"
@@ -79,17 +65,8 @@ const NewsletterBanner = () => {
               className="h-12 px-4 bg-white/5 border-white/10 text-white placeholder:text-white/40 focus:border-accent focus:ring-accent/20 rounded-lg flex-1 lg:w-72"
               required
             />
-            <Button 
-              type="submit" 
-              disabled={isSubmitting}
-              className="h-12 px-6 bg-accent hover:bg-accent/90 text-accent-foreground rounded-lg font-medium shadow-gold hover:shadow-glow-accent transition-all"
-            >
-              {isSubmitting ? "..." : (
-                <>
-                  Subscribe
-                  <PaperPlaneTilt weight="bold" className="h-4 w-4 ml-2" />
-                </>
-              )}
+            <Button type="submit" disabled={isSubmitting} className="h-12 px-6 bg-accent hover:bg-accent/90 text-accent-foreground rounded-lg font-medium shadow-gold hover:shadow-glow-accent transition-all">
+              {isSubmitting ? "..." : (<>Subscribe<PaperPlaneTilt weight="bold" className="h-4 w-4 ml-2" /></>)}
             </Button>
           </form>
         </div>
@@ -98,13 +75,12 @@ const NewsletterBanner = () => {
   );
 };
 
-// Footer link columns configuration
-const shopLinks = [
-  { name: "Eyeglasses", path: "/eyewear?category=eyeglasses" },
-  { name: "Sunglasses", path: "/eyewear?category=sunglasses" },
-  { name: "Accessories", path: "/eyewear?category=accessories" },
+const servicesLinks = [
   { name: "Eye Exams", path: "/booking" },
-  { name: "New Arrivals", path: "/eyewear?sort=newest" },
+  { name: "Glaucoma Screening", path: "/eye-care" },
+  { name: "Pediatric Eye Care", path: "/eye-care" },
+  { name: "Contact Lens Fitting", path: "/eye-care" },
+  { name: "All Services", path: "/eye-care" },
 ];
 
 const supportLinks = [
@@ -116,23 +92,19 @@ const supportLinks = [
 ];
 
 const companyLinks = [
-  { name: "About M&H", path: "/about" },
+  { name: "About Soteria", path: "/about" },
   { name: "Our Locations", path: "/branches" },
-  { name: "Eye Care Services", path: "/eye-care" },
+  { name: "Partners", path: "/partners" },
   { name: "Careers", path: "/contact" },
 ];
 
-// Reusable Link Column Component
 const FooterColumn = ({ title, links }: { title: string; links: { name: string; path: string }[] }) => (
   <div>
     <h4 className="font-medium text-foreground mb-4">{title}</h4>
     <ul className="space-y-3">
       {links.map((link) => (
         <li key={link.name}>
-          <Link
-            to={link.path}
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
+          <Link to={link.path} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
             {link.name}
           </Link>
         </li>
@@ -146,63 +118,47 @@ export const Footer = () => {
 
   return (
     <footer className="bg-card border-t border-border">
-      {/* Newsletter Banner */}
       <NewsletterBanner />
 
-      {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-1">
             <Link to="/" className="inline-block mb-4">
-              <img 
-                src={mhLogo} 
-                alt="M&H Eyewear" 
-                className="h-10 w-auto dark:hidden"
-              />
-              <img 
-                src={mhLogoGold} 
-                alt="M&H Eyewear" 
-                className="h-10 w-auto hidden dark:block"
-              />
+              <img src={soteriaLogo} alt="Soteria Eye Clinic" className="h-10 w-auto dark:hidden" />
+              <img src={soteriaLogoGold} alt="Soteria Eye Clinic" className="h-10 w-auto hidden dark:block" />
             </Link>
-            <p className="text-sm text-muted-foreground mb-6 max-w-xs">
-              Premium eye care and designer eyewear. See better. Look better.
+            <p className="text-sm text-muted-foreground mb-4 max-w-xs">
+              Comprehensive clinical eye care. Your Vision, Our Mission.
             </p>
+            
+            {/* M&H Eyewear partner link */}
+            <a 
+              href="https://mheyewear.com" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm text-accent hover:text-accent/80 transition-colors mb-6"
+            >
+              <ArrowSquareOut weight="light" className="h-3.5 w-3.5" />
+              Premium eyewear by M&H Eyewear
+            </a>
             
             {/* Social Links */}
             <div className="flex gap-2">
-              <a
-                href="#"
-                className="p-2.5 rounded-full bg-secondary text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-all hover:scale-110"
-                aria-label="Facebook"
-              >
+              <a href="#" className="p-2.5 rounded-full bg-secondary text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-all hover:scale-110" aria-label="Facebook">
                 <FacebookLogo weight="fill" className="h-4 w-4" />
               </a>
-              <a
-                href="#"
-                className="p-2.5 rounded-full bg-secondary text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-all hover:scale-110"
-                aria-label="Instagram"
-              >
+              <a href="#" className="p-2.5 rounded-full bg-secondary text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-all hover:scale-110" aria-label="Instagram">
                 <InstagramLogo weight="fill" className="h-4 w-4" />
               </a>
-              <a
-                href="#"
-                className="p-2.5 rounded-full bg-secondary text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-all hover:scale-110"
-                aria-label="X (Twitter)"
-              >
+              <a href="#" className="p-2.5 rounded-full bg-secondary text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-all hover:scale-110" aria-label="X (Twitter)">
                 <XLogo weight="fill" className="h-4 w-4" />
               </a>
             </div>
           </div>
 
-          {/* Shop Column */}
-          <FooterColumn title="Shop" links={shopLinks} />
-
-          {/* Support Column */}
+          <FooterColumn title="Services" links={servicesLinks} />
           <FooterColumn title="Support" links={supportLinks} />
-
-          {/* Company Column */}
           <FooterColumn title="Company" links={companyLinks} />
         </div>
       </div>
@@ -211,13 +167,10 @@ export const Footer = () => {
       <div className="border-t border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            {/* Security Badge */}
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Lock weight="duotone" className="h-4 w-4 text-green-600" />
+              <Lock weight="duotone" className="h-4 w-4 text-primary" />
               <span>100% secure transactions guaranteed</span>
             </div>
-
-            {/* Payment Logos */}
             <div className="flex items-center gap-4 text-muted-foreground">
               <VisaLogo />
               <MastercardLogo />
@@ -225,19 +178,14 @@ export const Footer = () => {
             </div>
           </div>
 
-          {/* Copyright & Legal */}
           <div className="mt-6 pt-6 border-t border-border/50 flex flex-col sm:flex-row justify-between items-center gap-3">
             <p className="text-sm text-muted-foreground">
-              © {currentYear} M&H Eyewear. All rights reserved.
+              © {currentYear} Soteria Eye Clinic. All rights reserved.
             </p>
             <div className="flex items-center gap-4 text-sm">
-              <Link to="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">
-                Privacy Policy
-              </Link>
+              <Link to="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</Link>
               <span className="text-muted-foreground/50">•</span>
-              <Link to="/terms" className="text-muted-foreground hover:text-foreground transition-colors">
-                Terms of Service
-              </Link>
+              <Link to="/terms" className="text-muted-foreground hover:text-foreground transition-colors">Terms of Service</Link>
             </div>
           </div>
         </div>
