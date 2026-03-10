@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { SyncStatusIndicator } from "@/components/pwa/SyncStatusIndicator";
 import soteriaLogo from "@/assets/soteria-logo.png";
-import mhLogo from "@/assets/mh-logo.png";
 
 export const TopBar = () => {
   const [isDark, setIsDark] = useState(false);
