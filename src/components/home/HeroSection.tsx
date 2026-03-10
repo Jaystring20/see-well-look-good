@@ -92,8 +92,8 @@ export const HeroSection = () => {
                 </div>
               </div>
               <div className="flex items-center gap-3 hover-lift cursor-default group">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 bg-green-500/10">
-                  <MapPin weight="duotone" className="h-5 w-5 text-green-600" />
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 bg-primary/10">
+                  <MapPin weight="duotone" className="h-5 w-5 text-primary" />
                 </div>
                 <div>
                   <p className="font-medium text-foreground text-sm">5+ Locations</p>

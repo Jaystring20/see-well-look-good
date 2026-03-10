@@ -34,7 +34,7 @@ const services = [
     link: "/booking",
   },
   {
-    icon: HeartPulse,
+    icon: Heart,
     title: "Diabetic Eye Screening",
     description: "Specialized screening for diabetes-related eye conditions",
     link: "/booking",

@@ -20,7 +20,7 @@ const badges = [
     highlight: "Convenient",
   },
   {
-    icon: HeartPulse,
+    icon: Heart,
     title: "Compassionate Care",
     description: "Patient-first approach to eye health",
     highlight: "Personal",

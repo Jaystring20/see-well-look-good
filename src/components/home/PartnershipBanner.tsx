@@ -18,7 +18,7 @@ export const PartnershipBanner = () => {
           {/* Content */}
           <div className="flex-1 text-center md:text-left space-y-3">
             <div className="flex items-center gap-2 justify-center md:justify-start">
-              <Glasses weight="duotone" className="h-5 w-5 text-accent" />
+              <Eyeglasses weight="duotone" className="h-5 w-5 text-accent" />
               <p className="text-accent font-medium text-sm uppercase tracking-widest">Premium Eyewear Partner</p>
             </div>
             <h3 className="text-2xl font-display font-semibold text-foreground">
