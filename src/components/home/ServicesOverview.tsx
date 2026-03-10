@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Eye, Stethoscope, Baby, Drop, Eyeglasses, HeartPulse } from "@phosphor-icons/react";
+import { Eye, Stethoscope, Baby, Drop, Eyeglasses, Heart } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 
 const services = [
