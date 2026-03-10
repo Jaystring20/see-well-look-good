@@ -88,10 +88,10 @@ All colors MUST be HSL.
     --background: 220 25% 8%;
     --foreground: 210 20% 95%;
 
-    /* Soteria Blue - Brighter for dark mode visibility */
-    --soteria-blue: 210 90% 60%;
-    --soteria-blue-light: 210 50% 18%;
-    --soteria-blue-dark: 210 90% 75%;
+    /* Soteria Teal - Brighter for dark mode visibility */
+    --soteria-teal: 160 70% 55%;
+    --soteria-teal-light: 160 40% 18%;
+    --soteria-teal-dark: 160 70% 70%;
 
     /* M&H Gold - Warmer and more visible on dark */
     --mh-gold: 45 100% 55%;
@@ -99,7 +99,7 @@ All colors MUST be HSL.
     --mh-gold-dark: 45 100% 70%;
 
     /* Semantic Tokens - Optimized for contrast */
-    --primary: 210 90% 60%;
+    --primary: 160 70% 55%;
     --primary-foreground: 220 25% 8%;
     
     --secondary: 220 20% 14%;
