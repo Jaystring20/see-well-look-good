@@ -12,10 +12,10 @@ All colors MUST be HSL.
     --background: 0 0% 100%;
     --foreground: 210 25% 12%;
 
-    /* Soteria Teal - Clinical Trust */
-    --soteria-teal: 160 65% 35%;
-    --soteria-teal-light: 160 65% 92%;
-    --soteria-teal-dark: 160 65% 22%;
+    /* Soteria Blue - Professional Trust */
+    --soteria-blue: 215 75% 42%;
+    --soteria-blue-light: 215 75% 92%;
+    --soteria-blue-dark: 215 75% 28%;
 
     /* M&H Gold - Partnership Accent */
     --mh-gold: 45 100% 45%;
@@ -23,7 +23,7 @@ All colors MUST be HSL.
     --mh-gold-dark: 45 100% 32%;
 
     /* Semantic Tokens */
-    --primary: 160 65% 35%;
+    --primary: 215 75% 42%;
     --primary-foreground: 0 0% 100%;
     
     --secondary: 210 20% 96%;
