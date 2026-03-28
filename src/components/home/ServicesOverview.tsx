@@ -1,18 +1,30 @@
 import { Link } from "react-router-dom";
-import { Eye, Stethoscope, Baby, Drop, Eyeglasses, Heart } from "@phosphor-icons/react";
+import { Eye, Stethoscope, Baby, Drop, Eyeglasses, FirstAidKit } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 
 const services = [
   {
+    icon: Stethoscope,
+    title: "Doctor Consultation",
+    description: "Expert consultations with certified ophthalmologists and optometrists for all eye conditions",
+    link: "/booking",
+  },
+  {
     icon: Eye,
-    title: "Comprehensive Eye Exams",
-    description: "Full evaluation of your eye health and vision with advanced diagnostics",
+    title: "Computerized Eye Tests",
+    description: "Advanced computerized diagnostics for accurate vision assessment and eye health evaluation",
     link: "/booking",
   },
   {
     icon: Drop,
     title: "Glaucoma Screening",
-    description: "Early detection and management of glaucoma with specialized testing",
+    description: "Early detection and management of glaucoma with specialized intraocular pressure testing",
+    link: "/booking",
+  },
+  {
+    icon: FirstAidKit,
+    title: "Outpatient Clinic",
+    description: "Walk-in and scheduled outpatient eye treatments for a wide range of conditions",
     link: "/booking",
   },
   {
@@ -23,20 +35,8 @@ const services = [
   },
   {
     icon: Eyeglasses,
-    title: "Contact Lens Fitting",
-    description: "Professional fitting and personalized lens selection for comfort",
-    link: "/booking",
-  },
-  {
-    icon: Stethoscope,
-    title: "Specialist Consultations",
-    description: "Expert consultations for complex eye conditions and treatments",
-    link: "/booking",
-  },
-  {
-    icon: Heart,
-    title: "Diabetic Eye Screening",
-    description: "Specialized screening for diabetes-related eye conditions",
+    title: "Prescription Glasses & Lenses",
+    description: "Quality prescription spectacles, contact lenses, and professional fitting services",
     link: "/booking",
   },
 ];
@@ -55,7 +55,7 @@ export const ServicesOverview = () => {
             Comprehensive Eye Care
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            From routine eye exams to specialized treatments, we provide a full spectrum of clinical eye care services
+            From routine eye exams to specialized treatments, we provide a full spectrum of clinical eye care services using cutting-edge technology
           </p>
         </div>
 

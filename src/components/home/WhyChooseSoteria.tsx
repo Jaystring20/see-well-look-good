@@ -1,29 +1,29 @@
-import { ShieldCheck, UsersFour, Trophy, Heartbeat } from "@phosphor-icons/react";
+import { ShieldCheck, MapPin, Heart, Coins } from "@phosphor-icons/react";
 
 const differentiators = [
   {
+    icon: Coins,
+    stat: "Transparent",
+    label: "Accessible Eye Care for All",
+    description: "Affordable rates with no hidden charges — quality care for everyone",
+  },
+  {
     icon: ShieldCheck,
-    stat: "12+",
-    label: "Board-Certified Specialists",
-    description: "Ophthalmologists and optometrists you can trust",
+    stat: "Certified",
+    label: "Optometrists & Specialists",
+    description: "Highly trained, board-certified professionals you can trust",
   },
   {
-    icon: Trophy,
-    stat: "15+",
-    label: "Years of Excellence",
-    description: "A proven track record of clinical quality",
+    icon: MapPin,
+    stat: "3",
+    label: "Strategic Locations",
+    description: "Conveniently located in Lagos, Delta, and Uyo",
   },
   {
-    icon: UsersFour,
-    stat: "50K+",
-    label: "Patients Served",
-    description: "Trusted by families across Nigeria",
-  },
-  {
-    icon: Heartbeat,
-    stat: "98%",
-    label: "Patient Satisfaction",
-    description: "Consistently high-quality outcomes",
+    icon: Heart,
+    stat: "Personal",
+    label: "Personalized Eye Care",
+    description: "Tailored services delivered with empathy and precision",
   },
 ];
 
@@ -41,7 +41,7 @@ export const WhyChooseSoteria = () => {
             The Soteria Difference
           </h2>
           <p className="text-white/60 max-w-2xl mx-auto">
-            We combine advanced diagnostic technology with compassionate, patient-first care
+            We combine advanced diagnostic technology with compassionate, patient-first care — serving families across Nigeria for over 15 years
           </p>
         </div>
 
