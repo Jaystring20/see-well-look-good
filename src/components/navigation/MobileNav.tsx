@@ -10,8 +10,8 @@ import { hasAdminAccess } from "@/lib/permissions";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import mhLogo from "@/assets/mh-logo.png";
-import mhLogoGold from "@/assets/mh-logo-gold.png";
+import soteriaLogo from "@/assets/soteria-logo.png";
+import soteriaLogoGold from "@/assets/soteria-logo-gold.png";
 
 const navLinks = [
   { name: "Style Quiz", path: "/style-quiz", highlight: true, description: "Find your perfect frames", icon: Sparkle },
