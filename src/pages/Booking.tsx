@@ -64,8 +64,8 @@ const formatTimeSlot = (time: string) => {
 
 const Booking = () => {
   useSEO({
-    title: "Book an Eye Exam | M&H Eyewear Nigeria",
-    description: "Schedule your eye exam at any M&H branch. Professional optometry services across Nigeria. Book online in minutes.",
+    title: "Book an Eye Exam | Soteria Eye Clinic Nigeria",
+    description: "Schedule your eye exam at any Soteria Eye Clinic branch. Professional optometry services across Nigeria. Book online in minutes.",
   });
 
   const navigate = useNavigate();

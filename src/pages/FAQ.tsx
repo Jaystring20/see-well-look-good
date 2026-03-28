@@ -8,8 +8,8 @@ import { JsonLd } from "@/components/seo";
 
 const FAQ = () => {
   useSEO({
-    title: "Frequently Asked Questions | M&H Eyewear",
-    description: "Find answers to common questions about M&H Eyewear services, frames, appointments, contact lenses, and returns.",
+    title: "Frequently Asked Questions | Soteria Eye Clinic",
+    description: "Find answers to common questions about Soteria Eye Clinic services, eye exams, appointments, contact lenses, and returns.",
   });
 
   const faqs = [

@@ -181,7 +181,7 @@ export const SettingsSection = () => {
           <div>
             <Label className="text-base">Theme</Label>
             <p className="text-sm text-muted-foreground mb-4">
-              Choose how M&H Eyewear looks to you
+              Choose how Soteria Eye Clinic looks to you
             </p>
             <RadioGroup
               value={theme}
