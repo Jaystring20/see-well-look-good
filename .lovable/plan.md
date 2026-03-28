@@ -1,55 +1,132 @@
 
-# Soteria Eye Clinic — Remix & Transform Plan
 
-## Status: Ready for User Action
+# WordPress Content & Image Extraction + M&H Cleanup
 
-### Next Step
-1. **Remix this project**: Click project name (top-left) → Settings → "Remix this project"
-2. Name the new project **"Soteria Eye Clinic"**
-3. Paste the transformation prompt (saved below) into the new project's chat
+## What we're doing
+Extracting real photos and content from the WordPress site (soteriaeyeclinic.com) into the Lovable project, and cleaning up all remaining M&H Eyewear references.
 
-### Transformation Prompt (for the new project)
+## Real Images Extracted from WordPress
 
-```text
-Transform this project from M&H Eyewear into Soteria Eye Clinic — a clinical eye care brand. This project was duplicated from M&H Eyewear and shares the same Lovable Cloud backend (same database). Both sites are strategic partners. Apply ALL of the following changes:
+The WordPress site uses lazy-loaded images. Here are the actual image URLs I found:
 
-## 1. Branding & Colors
-- Replace ALL references to "M&H Eyewear" with "Soteria Eye Clinic"
-- Primary color: clinical teal/green (160 65% 35%) instead of blue (210 85% 40%)
-- Accent color: keep the M&H gold as a secondary accent for partnership elements
-- Update CSS variables in index.css accordingly
-- Use the existing `soteria-logo.png` and `soteria-logo-gold.png` from src/assets/ as the main logos (replace all mh-logo imports)
-- Update favicon to use Soteria branding
-- Font: keep Cormorant Garamond for display but consider a more clinical feel
+**Hero backgrounds** (from HTML data attributes):
+- `https://soteriaeyeclinic.com/wp-content/uploads/2025/06/bg-i-1024x681-1.jpg.webp`
+- `https://soteriaeyeclinic.com/wp-content/uploads/2025/06/bg-ii-1024x680-1.jpg.webp`
 
-## 2. Homepage Rewrite
-- Hero: Focus on clinical eye care — "Your Vision, Our Mission" or similar
-- Primary CTAs: "Book an Eye Exam" and "Our Services"
-- Replace eyewear-focused sections with: Services overview, "Why Choose Soteria" trust section, Branch locations preview, Partnership mention with M&H Eyewear
+**About page**:
+- `https://soteriaeyeclinic.com/wp-content/uploads/2025/06/IMG_55041-1-scaled.jpg` (clinic/story photo)
 
-## 3. Navigation Updates
-- Main nav: Home, Services, Eye Care, Booking, Branches, About, Partners, Contact
-- Remove/deprioritize: Eyewear, Style Quiz, Virtual Try-On
-- MobileBottomNav: Home, Services, Book, Branches, Account
+**Team photos** (linked in gallery):
+- `https://soteriaeyeclinic.com/wp-content/uploads/2025/08/PHOTO-2025-08-27-17-31-17.jpg`
+- `https://soteriaeyeclinic.com/wp-content/uploads/2025/07/TRI_8921-Copy-scaled.jpg`
+- `https://soteriaeyeclinic.com/wp-content/uploads/2025/08/PHOTO-2025-08-27-17-29-17.jpg`
+- `https://soteriaeyeclinic.com/wp-content/uploads/2025/07/TRI_9133-scaled.jpg`
+- `https://soteriaeyeclinic.com/wp-content/uploads/2025/07/TRI_9111-scaled.jpg`
+- `https://soteriaeyeclinic.com/wp-content/uploads/2025/08/PHOTO-2025-08-27-17-29-17-2.jpg`
+- `https://soteriaeyeclinic.com/wp-content/uploads/2025/07/TRI_8976-scaled.jpg`
+- `https://soteriaeyeclinic.com/wp-content/uploads/2025/06/TRI_8907-681x1024-1.jpg`
+- `https://soteriaeyeclinic.com/wp-content/uploads/2025/07/TRI_8933-scaled.jpg`
+- `https://soteriaeyeclinic.com/wp-content/uploads/2025/07/TRI_8937-scaled.jpg`
+- `https://soteriaeyeclinic.com/wp-content/uploads/2025/06/about-us-768x1154-1.jpg`
 
-## 4. Pages to Update
-- About: Soteria's story + M&H Eyewear as premium eyewear partner
-- Partners: HMO partners + M&H Eyewear as strategic partner
-- Services/Eye Care: Primary service page
-- Branches: Show all locations from shared database
-- Eyewear: Link to mheyewear.com or show catalog with Soteria branding
+**HMO partner logos** (actual URLs, not lazy-loaded SVG placeholders):
+- `https://soteriaeyeclinic.com/wp-content/uploads/2025/07/Nonsuch...`, First Guaranty, UNIC, AXA Mansard, Leadway, Anchor, Hygeia, Reliance, Novo Health, Avon, Wellness, Serene, Twins Medium, Nem Health (and more with lazy-loaded placeholders)
 
-## 5. SEO & Meta
-- Update all useSEO, JsonLd, manifest.json, index.html for Soteria Eye Clinic
+## Implementation Plan
 
-## 6. Footer
-- Soteria branding + "Premium eyewear by our partner M&H Eyewear"
+### Phase 1: Homepage — Use Real WordPress Images (~3 files)
 
-## 7. Do NOT Change
-- Admin panel, Supabase integrations, auth system, cart/checkout, hooks, modules
-```
+**`HeroSection.tsx`**:
+- Replace `hero-eye-care.jpg` with the real WordPress hero background image URL
+- Update tagline to **"Your Total Eye Care Our Responsibility"** (matching WordPress)
+- Update subtitle to WordPress copy
 
-### Already Completed in This Project (M&H Eyewear)
-- ✅ Partners page (`/partners`) with Soteria Eye Clinic + HMO partners
-- ✅ About page updated with Soteria partnership section
-- ✅ Route registered in public.routes.tsx
+**New `src/components/home/TeamGallery.tsx`**:
+- Create a team photo gallery section using the 10 real team photos from WordPress
+- Grid layout with hover effects
+
+**New `src/components/home/TestimonialsSection.tsx`**:
+- Add real testimonials from WordPress (Jackson Janny, Obiajuru Evangeline)
+
+**`Index.tsx`**:
+- Add TeamGallery, TestimonialsSection, and BlogPreview sections
+- Add CTA section: "Ready to transform your vision?"
+
+### Phase 2: About Page — Real Content & Photos (~1 file)
+
+**`About.tsx`**:
+- Use the real clinic photo (`IMG_55041-1-scaled.jpg`) 
+- Update stats to WordPress values: 15 years, 3K+ satisfied clients, 75 team members
+- Add real team members: Dr Mac-Asore (Medical Director), Mrs Harriet Mac-Asore (CEO)
+- Add mission/vision from WordPress
+- Add "Why Choose Us" list from WordPress
+
+### Phase 3: Partners Page — Full 35+ HMO List (~1 file)
+
+**`Partners.tsx`**:
+- Expand from 6 placeholder HMOs to the full 35+ from WordPress
+- Use real HMO logo URLs where available, icon fallback for lazy-loaded ones
+- Fix: still imports `mh-logo.png` — update to use M&H logo correctly for partnership section
+
+### Phase 4: Contact Page — Real Addresses (~1 file)
+
+**`Contact.tsx`**:
+- Fix SEO from "M&H Eyewear" to "Soteria Eye Clinic"
+- Add all 4 real office addresses from WordPress footer:
+  - **Lagos**: Atlantic Shopping & Ent. Centre, Chevron Drive, Lekki
+  - **Corporate/Delta**: Shop 53A Delta Mall, Shoprite, Effurun
+  - **Uyo**: Tropicana Mall, Shop GBA, Udo-Udoma Avenue
+  - **Head Office**: 28 Kotie Street Off Okumagba, Warri
+- Email: info@soteriaeyeclinic.com
+- Phone: 08063363506
+- WhatsApp link: wa.me/08063363506
+
+### Phase 5: Remaining M&H References Cleanup (~15 files)
+
+Fix all stale "M&H" references found across 42 files:
+
+| File | Fix |
+|------|-----|
+| `Contact.tsx` | SEO title/description |
+| `Branches.tsx` | SEO + body text |
+| `Booking.tsx` | SEO |
+| `Signup.tsx` | SEO |
+| `TryOn.tsx` | SEO |
+| `FAQ.tsx` | SEO (likely) |
+| `Returns.tsx` | SEO (likely) |
+| `SettingsSection.tsx` | "M&H Eyewear" → "Soteria Eye Clinic" |
+| `MobileNav.tsx` | Replace mh-logo imports with soteria-logo |
+| `MobileTopBar.tsx` | Update M&H external link label |
+| `InstallPrompt.tsx` | App name |
+| `Partners.tsx` | mh-logo import (keep as-is for partnership) |
+| `send-tryon-result/index.ts` | Email text |
+| `meta-product-feed/index.ts` | Brand fallback |
+| `EditProductDialog.tsx` | Brand line labels |
+| `SortableCategoryRow.tsx` | Brand labels |
+| `Products.tsx` admin | Brand filter labels |
+
+### Phase 6: Services Overview — Match WordPress (~1 file)
+
+**`ServicesOverview.tsx`**:
+- Update to match WordPress services: Doctor Consultation, Outpatient Clinic, Community Outreach, Computerized Eye Tests
+- Use real descriptions from WordPress
+
+### Phase 7: WhyChooseSoteria — Match WordPress (~1 file)
+
+**`WhyChooseSoteria.tsx`**:
+- Update trust points to match WordPress:
+  - Accessible Eye Care for All
+  - Certified Optometrists & Specialists
+  - 3 Strategic Locations (Lagos, Delta, Uyo)
+  - Personalized Eye Care Experience
+- Add "Our Commitment to Excellence" subsection
+
+## What stays unchanged
+- Admin panel (shared backend)
+- All database/auth integrations
+- Cart/checkout flow
+- Footer (already updated)
+- Navigation structure (already updated)
+
+## Total: ~20 files modified, ~2 new components created
+
