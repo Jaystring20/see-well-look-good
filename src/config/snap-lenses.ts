@@ -16,7 +16,7 @@ export interface SnapLensConfig {
   name: string;
   snapLensId: string;
   thumbnailUrl?: string;
-  productId?: string; // Maps to M&H product catalog
+  productId?: string; // Maps to product catalog
 }
 
 export interface SnapCameraKitConfig {
