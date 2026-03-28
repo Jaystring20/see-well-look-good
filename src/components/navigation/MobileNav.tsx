@@ -204,8 +204,8 @@ export const MobileNav = () => {
         {/* Logo */}
         <Link to="/">
           <img 
-            src={isDark ? mhLogoGold : mhLogo} 
-            alt="M&H Eyewear" 
+            src={isDark ? soteriaLogoGold : soteriaLogo} 
+            alt="Soteria Eye Clinic" 
             className="h-9 w-auto"
           />
         </Link>
