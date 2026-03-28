@@ -84,8 +84,8 @@ export const MobileNav = () => {
             <SheetHeader className="p-4 border-b border-border bg-primary">
               <SheetTitle className="flex items-center justify-between">
                 <img 
-                  src={mhLogoGold} 
-                  alt="M&H Eyewear" 
+                  src={soteriaLogoGold} 
+                  alt="Soteria Eye Clinic" 
                   className="h-8 w-auto"
                 />
                 <SheetClose asChild>
