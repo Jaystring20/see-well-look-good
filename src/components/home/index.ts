@@ -8,3 +8,5 @@ export { ServicesOverview } from "./ServicesOverview";
 export { WhyChooseSoteria } from "./WhyChooseSoteria";
 export { BranchPreview } from "./BranchPreview";
 export { PartnershipBanner } from "./PartnershipBanner";
+export { TestimonialsSection } from "./TestimonialsSection";
+export { TeamGallery } from "./TeamGallery";

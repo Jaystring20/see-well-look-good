@@ -10,8 +10,8 @@ import { hasAdminAccess } from "@/lib/permissions";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import mhLogo from "@/assets/mh-logo.png";
-import mhLogoGold from "@/assets/mh-logo-gold.png";
+import soteriaLogo from "@/assets/soteria-logo.png";
+import soteriaLogoGold from "@/assets/soteria-logo-gold.png";
 
 const navLinks = [
   { name: "Style Quiz", path: "/style-quiz", highlight: true, description: "Find your perfect frames", icon: Sparkle },
@@ -84,8 +84,8 @@ export const MobileNav = () => {
             <SheetHeader className="p-4 border-b border-border bg-primary">
               <SheetTitle className="flex items-center justify-between">
                 <img 
-                  src={mhLogoGold} 
-                  alt="M&H Eyewear" 
+                  src={soteriaLogoGold} 
+                  alt="Soteria Eye Clinic" 
                   className="h-8 w-auto"
                 />
                 <SheetClose asChild>
@@ -204,8 +204,8 @@ export const MobileNav = () => {
         {/* Logo */}
         <Link to="/">
           <img 
-            src={isDark ? mhLogoGold : mhLogo} 
-            alt="M&H Eyewear" 
+            src={isDark ? soteriaLogoGold : soteriaLogo} 
+            alt="Soteria Eye Clinic" 
             className="h-9 w-auto"
           />
         </Link>

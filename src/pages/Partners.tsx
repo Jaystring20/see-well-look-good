@@ -10,16 +10,18 @@ import mhLogo from "@/assets/mh-logo.png";
 const Partners = () => {
   useSEO({
     title: "Our Partners – Soteria Eye Clinic",
-    description: "Soteria Eye Clinic partners with M&H Eyewear and leading HMO providers to deliver comprehensive eye care across Nigeria.",
+    description: "Soteria Eye Clinic partners with M&H Eyewear and 35+ leading HMO providers to deliver comprehensive eye care across Nigeria.",
   });
 
   const hmoPartners = [
-    { name: "Leadway Health", plans: ["Gold", "Platinum"], type: "HMO" },
-    { name: "AXA Mansard", plans: ["Standard", "Premium"], type: "HMO" },
-    { name: "Hygeia HMO", plans: ["Classic", "Premier"], type: "HMO" },
-    { name: "Reliance HMO", plans: ["Essential", "Corporate"], type: "HMO" },
-    { name: "Avon HMO", plans: ["Basic", "Premium"], type: "HMO" },
-    { name: "Clearline HMO", plans: ["Standard", "Executive"], type: "HMO" },
+    "Mediplan", "Capitol Hill", "Redcare", "Swift Health", "Century Medic Aid",
+    "Nonsuch", "First Guaranty", "UNIC Insurance", "AXA Mansard", "Leadway Assurance",
+    "Anchor", "Hygeia", "Reliance", "Novo Health Africa", "Avon",
+    "Wellness Healthcare", "Serene Healthcare", "Twins Medium Clinic", "Nem Health", "Pro Health",
+    "HEALTH-ASSUR", "NNPC", "Metro Health", "Clearline", "Regenix",
+    "Rothauge", "VenusMedicare", "United Healthcare", "Sterling Health", "Springtide",
+    "Life Action Plus", "Oceanic", "Hallmark", "DOT HMO", "HCI Healthcare",
+    "Hyssop Health", "Gorah", "Greenfield", "Fountain", "Roding",
   ];
 
   return (
@@ -120,27 +122,18 @@ const Partners = () => {
             <div className="text-center mb-8">
               <h2 className="text-3xl font-display font-bold text-foreground mb-2">HMO Partners</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                We accept plans from leading health maintenance organisations, making quality eye care accessible
+                We accept plans from 35+ leading health maintenance organisations, making quality eye care accessible to all
               </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
               {hmoPartners.map((partner) => (
-                <Card key={partner.name} className="hover:shadow-lg transition-all">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-4">
-                      <div className="shrink-0 w-12 h-12 rounded-xl bg-secondary flex items-center justify-center">
-                        <Hospital className="h-6 w-6 text-primary" />
-                      </div>
-                      <div className="space-y-2">
-                        <h3 className="font-semibold text-foreground">{partner.name}</h3>
-                        <div className="flex flex-wrap gap-1.5">
-                          {partner.plans.map((plan) => (
-                            <Badge key={plan} variant="outline" className="text-xs">{plan}</Badge>
-                          ))}
-                        </div>
-                      </div>
+                <Card key={partner} className="hover:shadow-md transition-all hover:border-primary/20">
+                  <CardContent className="p-4 flex items-center gap-3">
+                    <div className="shrink-0 w-8 h-8 rounded-lg bg-secondary flex items-center justify-center">
+                      <Hospital className="h-4 w-4 text-primary" />
                     </div>
+                    <p className="font-medium text-foreground text-xs sm:text-sm leading-tight">{partner}</p>
                   </CardContent>
                 </Card>
               ))}

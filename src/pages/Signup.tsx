@@ -15,7 +15,7 @@ import { lovable } from "@/integrations/lovable";
 import { GoogleLogo } from "@phosphor-icons/react";
 
 const Signup = () => {
-  useSEO({ title: "Create Account | M&H Eyewear", description: "Join M&H Eyewear for premium eye care and designer eyewear.", noindex: true });
+  useSEO({ title: "Create Account | Soteria Eye Clinic", description: "Join Soteria Eye Clinic for comprehensive eye care services.", noindex: true });
   const [searchParams] = useSearchParams();
   const invitedEmail = searchParams.get("email");
   

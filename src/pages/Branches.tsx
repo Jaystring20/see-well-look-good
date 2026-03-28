@@ -9,8 +9,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const Branches = () => {
   useSEO({
-    title: "Our Locations – M&H Eyewear Branches in Nigeria",
-    description: "Find an M&H Eyewear branch near you in Lagos, Delta, and Uyo. Visit us for eye exams, frame fittings, and premium eyewear.",
+    title: "Our Locations – Soteria Eye Clinic Branches in Nigeria",
+    description: "Find a Soteria Eye Clinic branch near you in Lagos, Delta, and Uyo. Visit us for eye exams, consultations, and comprehensive eye care.",
   });
 
   const { data: branches, isLoading, error } = useBranches();
@@ -26,10 +26,10 @@ const Branches = () => {
               Our Locations
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Find an M&H Eyewear location across Lagos, Delta and Uyo
+              Find a Soteria Eye Clinic location across Lagos, Delta and Uyo
             </p>
             <p className="text-sm text-muted-foreground mt-2">
-              Visit us for premium eyewear and comprehensive eye care services
+              Visit us for comprehensive eye care and specialist consultations
             </p>
           </div>
 

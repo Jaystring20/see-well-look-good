@@ -128,11 +128,11 @@ export const MobileTopBar = () => {
                   );
                 })}
 
-                {/* M&H Eyewear external link */}
+                {/* M&H Eyewear partner link */}
                 <a href="https://mheyewear.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted">
                   <ArrowSquareOut weight="light" className="h-5 w-5 text-accent" />
                   <div>
-                    <div className="font-medium text-sm text-accent">Eyewear by M&H</div>
+                    <div className="font-medium text-sm text-accent">M&H Eyewear</div>
                     <p className="text-xs text-muted-foreground">Premium frames partner</p>
                   </div>
                 </a>

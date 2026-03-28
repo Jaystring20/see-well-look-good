@@ -25,8 +25,8 @@ import { toast } from "sonner";
 
 const TryOn = () => {
   useSEO({
-    title: "Virtual Try-On – See Frames on Your Face | M&H Eyewear",
-    description: "Upload your photo and try on 70+ frames instantly with our AI-powered virtual try-on. Find your perfect glasses online.",
+    title: "Virtual Try-On – See Frames on Your Face | Soteria Eye Clinic",
+    description: "Upload your photo and try on frames instantly with our AI-powered virtual try-on. Find your perfect glasses online.",
   });
 
   const [searchParams] = useSearchParams();
