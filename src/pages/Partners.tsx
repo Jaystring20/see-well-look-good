@@ -117,16 +117,44 @@ const Partners = () => {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-              {hmoPartners.map((partner) => (
-                <Card key={partner} className="hover:shadow-md transition-all hover:border-primary/20">
-                  <CardContent className="p-4 flex items-center gap-3">
-                    <div className="shrink-0 w-8 h-8 rounded-lg bg-secondary flex items-center justify-center">
-                      <Hospital className="h-4 w-4 text-primary" />
-                    </div>
-                    <p className="font-medium text-foreground text-xs sm:text-sm leading-tight">{partner}</p>
+              {hmoPartners.map((partner) => {
+                const inner = (
+                  <CardContent className="p-4 h-24 flex items-center justify-center">
+                    {partner.logo ? (
+                      <img
+                        src={partner.logo}
+                        alt={`${partner.name} logo`}
+                        loading="lazy"
+                        className="max-h-14 max-w-full object-contain grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all"
+                      />
+                    ) : (
+                      <p className="text-center font-medium text-foreground text-sm leading-tight">
+                        {partner.name}
+                      </p>
+                    )}
                   </CardContent>
-                </Card>
-              ))}
+                );
+                return (
+                  <Card
+                    key={partner.name}
+                    className="bg-white hover:shadow-md hover:border-primary/30 transition-all"
+                  >
+                    {partner.website ? (
+                      <a
+                        href={partner.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={partner.name}
+                        aria-label={partner.name}
+                      >
+                        {inner}
+                      </a>
+                    ) : (
+                      inner
+                    )}
+                  </Card>
+                );
+              })}
             </div>
 
             <div className="text-center mt-8">
