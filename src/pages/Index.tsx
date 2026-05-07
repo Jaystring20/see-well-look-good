@@ -43,11 +43,15 @@ const Index = () => {
       <HeroSection />
       <ServicesOverview />
       <WhyChooseSoteria />
-      <TestimonialsSection />
+      <CommitmentToExcellence />
       <TeamGallery />
+      <ProjectsGallery />
+      <TestimonialsSection />
+      <BlogPreview />
       <BranchPreview />
       <PartnershipBanner />
       <TrustBadges />
+      <FinalCTA />
 
       <Footer />
     </div>
