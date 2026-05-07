@@ -24,6 +24,7 @@ const navLinks = [
   { name: "Booking", path: "/booking" },
   { name: "Branches", path: "/branches" },
   { name: "About", path: "/about" },
+  { name: "Blog", path: "/blog" },
   { name: "Partners", path: "/partners" },
   { name: "Contact", path: "/contact" },
 ];

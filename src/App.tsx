@@ -7,6 +7,8 @@ import { BrowserRouter, useLocation } from "react-router-dom";
 import { AppRoutes } from "@/routes";
 import { InstallPrompt, OfflineIndicator } from "@/components/pwa";
 import { useMetaPixelPageView } from "@/hooks/useMetaPixel";
+import { StickyWhatsApp } from "@/components/StickyWhatsApp";
+import { CookieConsent } from "@/components/CookieConsent";
 
 const queryClient = new QueryClient();
 
@@ -39,6 +41,8 @@ const App = () => {
         <BrowserRouter>
           <MetaPixelTracker />
           <AppRoutes />
+          <StickyWhatsApp />
+          <CookieConsent />
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

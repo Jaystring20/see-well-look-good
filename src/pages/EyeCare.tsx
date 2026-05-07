@@ -1,199 +1,174 @@
-import { useSEO } from "@/hooks/useSEO";
+import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Eye, Activity, Droplet, Glasses, Stethoscope, Users, Calendar } from "lucide-react";
-import { Link } from "react-router-dom";
+import { CalendarCheck, Check } from "@phosphor-icons/react";
+import { useSEO } from "@/hooks/useSEO";
+
+const services = [
+  {
+    title: "Doctor Consultations",
+    tagline: "One-on-One Expert Eye Assessments",
+    image: "https://soteriaeyeclinic.com/wp-content/uploads/2025/03/services-1-1.jpg",
+    intro:
+      "Our doctor consultations are the foundation of our eye care services. During your consultation, a licensed ophthalmologist or optometrist will take time to understand your eye health.",
+    items: [
+      "Listen to your eye-related concerns and symptoms",
+      "Examine your eyes for signs of glaucoma, cataracts, astigmatism, dry eyes, and more",
+      "Review your vision history and lifestyle",
+      "Recommend diagnostic tests if needed",
+    ],
+    closing:
+      "We believe in personalized, thorough eye exams — not rushed assessments. Whether you're coming in for blurry vision, frequent headaches, or a routine check-up, our specialists are here to help you see clearly and comfortably.",
+  },
+  {
+    title: "Outpatient Eye Treatments",
+    tagline: "Non-Surgical Eye Care for Faster Recovery",
+    image: "https://soteriaeyeclinic.com/wp-content/uploads/2025/03/services-2-1.jpg",
+    intro:
+      "Our outpatient services are designed for patients who need medical care for eye conditions but do not require an overnight stay.",
+    items: [
+      "Eye infection treatments (conjunctivitis, styes, keratitis)",
+      "Allergic eye condition management",
+      "Dry eye therapy",
+      "Foreign body removal",
+      "Inflammation and redness treatment",
+      "Minor procedures (e.g. eyelid cyst drainage)",
+    ],
+    closing: "Efficient diagnosis, timely treatment, and ongoing care — patients return home the same day.",
+  },
+  {
+    title: "Community Eye Health Outreach",
+    tagline: "Making Eye Care Accessible to Everyone",
+    image: "https://soteriaeyeclinic.com/wp-content/uploads/2025/03/services-3-1.jpg",
+    intro:
+      "Everyone deserves the gift of sight, regardless of location or income. Our Community Outreach Program delivers professional eye care services to underserved and remote areas.",
+    items: [
+      "Free or subsidized eye screenings",
+      "Educational seminars on eye health and disease prevention",
+      "Glasses donations and affordable prescriptions",
+      "Mobile eye testing and basic treatment services",
+    ],
+    closing:
+      "Through outreach, we aim to reduce preventable blindness and build awareness around the importance of regular eye care.",
+  },
+  {
+    title: "Computerized Eye Examinations",
+    tagline: "Accurate & Efficient Vision Testing",
+    image: "https://soteriaeyeclinic.com/wp-content/uploads/2025/03/services-4-1.jpg",
+    intro:
+      "We use state-of-the-art equipment to provide computerized eye testing that delivers accurate results within minutes — far more precise than manual methods.",
+    items: [
+      "Refractive errors (short-sightedness, long-sightedness, astigmatism)",
+      "Intraocular pressure (early glaucoma detection)",
+      "Retinal conditions and optic nerve damage",
+      "Vision clarity and focusing problems",
+    ],
+    closing:
+      "Our digital testing methods ensure early diagnosis, which can prevent complications and help maintain lifelong eye health.",
+  },
+  {
+    title: "Prescription Glasses & Spectacles",
+    tagline: "Customized Eyewear for Clarity, Comfort, and Style",
+    image: "https://soteriaeyeclinic.com/wp-content/uploads/2025/03/services-5-1.jpg",
+    intro:
+      "We offer a wide selection of prescription glasses and designer frames for adults and children. After your eye exam, we'll help you choose the best lenses for your lifestyle.",
+    items: [
+      "Single vision lenses",
+      "Bifocal or multifocal lenses",
+      "Anti-glare and blue light filter coatings",
+      "Lightweight, durable frames for comfort",
+    ],
+    closing: "We make sure your glasses fit perfectly, look great, and enhance your vision.",
+  },
+  {
+    title: "Contact Lenses",
+    tagline: "Convenient, Invisible Vision Correction",
+    image: "https://soteriaeyeclinic.com/wp-content/uploads/2025/03/services-6-1.jpg",
+    intro:
+      "For patients who prefer not to wear glasses, we provide expert contact lens fittings and prescriptions.",
+    items: [
+      "Daily, weekly, or monthly disposables",
+      "Toric lenses for astigmatism",
+      "Multifocal contact lenses",
+      "Coloured contact lenses (for fashion and prescription)",
+    ],
+    closing:
+      "Our specialists will guide you through proper lens care, hygiene, and usage to ensure safe and comfortable wear.",
+  },
+];
 
 const EyeCare = () => {
   useSEO({
     title: "Eye Care Services – Comprehensive Eye Exams | Soteria Eye Clinic",
-    description: "Comprehensive eye care at Soteria Eye Clinic: eye exams, glaucoma screening, pediatric eye care, contact lens fitting. Book your appointment today.",
+    description:
+      "Doctor consultations, outpatient eye treatments, computerized eye exams, glasses, contact lenses and community outreach across Nigeria.",
   });
-
-  const services = [
-    {
-      icon: Eye,
-      title: "Comprehensive Eye Exams",
-      description: "Complete evaluation of your eye health and vision, including refraction, eye pressure testing, and retinal examination. Recommended annually for adults.",
-      duration: "45-60 minutes",
-      price: "From ₦15,000"
-    },
-    {
-      icon: Activity,
-      title: "Diabetic Eye Screening",
-      description: "Specialized screening to detect diabetic retinopathy and other diabetes-related eye conditions. Essential for managing long-term eye health.",
-      duration: "30-45 minutes",
-      price: "From ₦12,000"
-    },
-    {
-      icon: Droplet,
-      title: "Glaucoma Testing",
-      description: "Advanced diagnostic testing to detect glaucoma early, including tonometry, visual field testing, and optic nerve imaging.",
-      duration: "30 minutes",
-      price: "From ₦10,000"
-    },
-    {
-      icon: Glasses,
-      title: "Contact Lens Fitting",
-      description: "Professional fitting and training for contact lenses, including measurement of corneal curvature and personalized lens selection.",
-      duration: "60 minutes",
-      price: "From ₦18,000"
-    },
-    {
-      icon: Users,
-      title: "Pediatric Eye Care",
-      description: "Specialized eye exams for children, including vision development assessment, amblyopia screening, and school-readiness evaluations.",
-      duration: "45 minutes",
-      price: "From ₦13,000"
-    },
-    {
-      icon: Stethoscope,
-      title: "Specialty Consultations",
-      description: "Expert consultations for complex eye conditions, including cataracts, macular degeneration, dry eye syndrome, and more.",
-      duration: "60-90 minutes",
-      price: "From ₦20,000"
-    }
-  ];
-
-  const features = [
-    "Board-Certified Ophthalmologists & Optometrists",
-    "State-of-the-Art Diagnostic Equipment",
-    "Same-Day Emergency Eye Care",
-    "Comprehensive Health Insurance Accepted",
-    "Convenient Online Booking",
-    "Flexible Appointment Scheduling"
-  ];
 
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          {/* Hero */}
-          <div className="text-center mb-16">
-            <h1 className="text-4xl sm:text-5xl font-display font-bold text-foreground mb-4">
-              Soteria Eye Care Services
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-              Comprehensive eye health services backed by clinical excellence and advanced technology
-            </p>
-            <Button variant="hero" size="lg" asChild>
-              <Link to="/booking">
-                <Calendar className="mr-2 h-5 w-5" />
-                Book an Appointment
-              </Link>
-            </Button>
-          </div>
+      <div className="h-16 lg:h-[104px]" />
 
-          {/* Services Grid */}
-          <div className="grid md:grid-cols-2 gap-6 mb-16">
-            {services.map((service, index) => {
-              const Icon = service.icon;
-              return (
-                <Card key={index} className="hover:shadow-lg transition-all">
-                  <CardContent className="p-6 space-y-4">
-                    <div className="flex items-start gap-4">
-                      <div className="p-3 rounded-full bg-primary/10 flex-shrink-0">
-                        <Icon className="h-6 w-6 text-primary" />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="text-xl font-semibold text-foreground mb-2">{service.title}</h3>
-                        <p className="text-muted-foreground text-sm leading-relaxed mb-3">{service.description}</p>
-                        <div className="flex flex-wrap gap-4 text-sm">
-                          <span className="text-muted-foreground">
-                            <strong className="text-foreground">Duration:</strong> {service.duration}
-                          </span>
-                          <span className="text-accent font-semibold">{service.price}</span>
-                        </div>
-                      </div>
-                    </div>
-                    <Button variant="outline" className="w-full" asChild>
-                      <Link to="/booking">Learn More & Book</Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-
-          {/* Features */}
-          <Card className="mb-16 bg-gradient-subtle">
-            <CardContent className="p-8 sm:p-12">
-              <h2 className="text-3xl font-display font-bold text-center text-foreground mb-8">
-                Why Choose Soteria Eye Care
-              </h2>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {features.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-3">
-                    <div className="h-2 w-2 rounded-full bg-primary flex-shrink-0" />
-                    <p className="text-foreground">{feature}</p>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Insurance Info */}
-          <div className="grid md:grid-cols-2 gap-6 mb-16">
-            <Card>
-              <CardContent className="p-8 space-y-4">
-                <h3 className="text-2xl font-display font-bold text-foreground">Insurance & HMO</h3>
-                <p className="text-muted-foreground">
-                  We accept plans from leading HMO providers in Nigeria. Our team will help you 
-                  maximize your benefits and minimize out-of-pocket costs.
-                </p>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>• Multiple HMO plans accepted</li>
-                  <li>• Flexible payment plans available</li>
-                  <li>• Transparent pricing with no hidden fees</li>
-                  <li>• Insurance verification before your visit</li>
-                </ul>
-                <Button variant="outline" size="sm" asChild>
-                  <Link to="/partners">View HMO Partners</Link>
-                </Button>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="p-8 space-y-4">
-                <h3 className="text-2xl font-display font-bold text-foreground">What to Expect</h3>
-                <p className="text-muted-foreground">
-                  Your visit begins with a thorough assessment of your vision and eye health. 
-                  Our specialists use advanced diagnostic technology to ensure accurate results.
-                </p>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>• Detailed patient history review</li>
-                  <li>• Comprehensive eye examination</li>
-                  <li>• Personalized treatment recommendations</li>
-                  <li>• Prescription updates when needed</li>
-                </ul>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* CTA */}
-          <Card className="gradient-hero overflow-hidden">
-            <CardContent className="p-8 sm:p-12 text-center space-y-6">
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
-                Ready to Schedule Your Visit?
-              </h2>
-              <p className="text-white/90 max-w-2xl mx-auto">
-                Book your comprehensive eye exam today and take the first step toward optimal eye health
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                <Button variant="secondary" size="lg" asChild>
-                  <Link to="/booking">Book Appointment</Link>
-                </Button>
-                <Button variant="outline" size="lg" className="bg-white/10 border-white text-white hover:bg-white hover:text-primary" asChild>
-                  <Link to="/contact">Contact Us</Link>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+      <section className="py-16 bg-muted/30">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-primary font-medium uppercase tracking-widest text-sm mb-3">Our Services</p>
+          <h1 className="text-4xl sm:text-5xl font-display font-bold text-foreground mb-4">
+            Comprehensive Eye Care Tailored to You
+          </h1>
+          <p className="text-muted-foreground text-lg">
+            We combine modern technology with years of clinical experience to deliver results that matter — from routine eye tests to specialised treatment, all under one roof.
+          </p>
         </div>
-      </div>
+      </section>
+
+      <section className="py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          {services.map((s, i) => (
+            <div
+              key={s.title}
+              className={`grid lg:grid-cols-2 gap-10 items-center ${i % 2 === 1 ? "lg:[&>:first-child]:order-2" : ""}`}
+            >
+              <div className="rounded-2xl overflow-hidden aspect-[4/3] bg-muted">
+                <img src={s.image} alt={s.title} loading="lazy" className="w-full h-full object-cover" />
+              </div>
+              <div>
+                <p className="text-primary font-medium uppercase tracking-wider text-xs mb-2">{s.tagline}</p>
+                <h2 className="text-2xl sm:text-3xl font-display font-semibold text-foreground mb-4">{s.title}</h2>
+                <p className="text-muted-foreground mb-4">{s.intro}</p>
+                <ul className="space-y-2 mb-4">
+                  {s.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm text-foreground">
+                      <Check weight="bold" className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-muted-foreground text-sm italic">{s.closing}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-20 feature-navy text-center">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-6xl font-display font-bold text-primary mb-2">15+</p>
+          <p className="text-white/70 uppercase tracking-widest text-sm mb-6">Years of Experience</p>
+          <h2 className="text-3xl sm:text-4xl font-display font-semibold text-white mb-4">
+            Empowering You to See Life Clearly
+          </h2>
+          <p className="text-white/70 mb-8">
+            With state-of-the-art equipment and a team of experienced optometrists, we provide compassionate, patient-centered care that prioritises your eye health and long-term well-being.
+          </p>
+          <Button size="lg" asChild>
+            <Link to="/booking" className="inline-flex items-center gap-2">
+              <CalendarCheck weight="fill" className="h-5 w-5" /> Book a Consultation
+            </Link>
+          </Button>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );

@@ -5,10 +5,14 @@ import {
   TrustBadges,
   ServicesOverview,
   WhyChooseSoteria,
+  CommitmentToExcellence,
   BranchPreview,
   PartnershipBanner,
   TestimonialsSection,
   TeamGallery,
+  ProjectsGallery,
+  BlogPreview,
+  FinalCTA,
 } from "@/components/home";
 import { useSEO } from "@/hooks/useSEO";
 import { JsonLd } from "@/components/seo";
@@ -39,11 +43,15 @@ const Index = () => {
       <HeroSection />
       <ServicesOverview />
       <WhyChooseSoteria />
-      <TestimonialsSection />
+      <CommitmentToExcellence />
       <TeamGallery />
+      <ProjectsGallery />
+      <TestimonialsSection />
+      <BlogPreview />
       <BranchPreview />
       <PartnershipBanner />
       <TrustBadges />
+      <FinalCTA />
 
       <Footer />
     </div>

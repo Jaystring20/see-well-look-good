@@ -26,6 +26,8 @@ const OrderTracking = lazy(() => import("@/pages/OrderTracking"));
 const StyleQuiz = lazy(() => import("@/pages/StyleQuiz"));
 const Onboarding = lazy(() => import("@/pages/Onboarding"));
 const Install = lazy(() => import("@/pages/Install"));
+const Blog = lazy(() => import("@/pages/Blog"));
+const BlogPost = lazy(() => import("@/pages/BlogPost"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 const PageLoader = () => (
@@ -64,5 +66,7 @@ export const publicRoutes = [
   <Route key="/style-quiz" path="/style-quiz" element={withSuspense(StyleQuiz)} />,
   <Route key="/onboarding" path="/onboarding" element={withSuspense(Onboarding)} />,
   <Route key="/install" path="/install" element={withSuspense(Install)} />,
+  <Route key="/blog" path="/blog" element={withSuspense(Blog)} />,
+  <Route key="/blog/:slug" path="/blog/:slug" element={withSuspense(BlogPost)} />,
   <Route key="*" path="*" element={withSuspense(NotFound)} />,
 ];

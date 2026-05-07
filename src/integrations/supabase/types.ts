@@ -22,6 +22,7 @@ export type Database = {
           duration_minutes: number | null
           id: string
           notes: string | null
+          referral_source: string | null
           scheduled_date: string
           scheduled_time: string
           service_type: string
@@ -36,6 +37,7 @@ export type Database = {
           duration_minutes?: number | null
           id?: string
           notes?: string | null
+          referral_source?: string | null
           scheduled_date: string
           scheduled_time: string
           service_type: string
@@ -50,6 +52,7 @@ export type Database = {
           duration_minutes?: number | null
           id?: string
           notes?: string | null
+          referral_source?: string | null
           scheduled_date?: string
           scheduled_time?: string
           service_type?: string
@@ -66,6 +69,48 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      blog_posts: {
+        Row: {
+          author: string | null
+          body_markdown: string
+          cover_image: string | null
+          created_at: string
+          excerpt: string | null
+          id: string
+          is_published: boolean
+          published_at: string
+          slug: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          author?: string | null
+          body_markdown?: string
+          cover_image?: string | null
+          created_at?: string
+          excerpt?: string | null
+          id?: string
+          is_published?: boolean
+          published_at?: string
+          slug: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author?: string | null
+          body_markdown?: string
+          cover_image?: string | null
+          created_at?: string
+          excerpt?: string | null
+          id?: string
+          is_published?: boolean
+          published_at?: string
+          slug?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       branch_assignments: {
         Row: {
