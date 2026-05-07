@@ -26,6 +26,8 @@ const OrderTracking = lazy(() => import("@/pages/OrderTracking"));
 const StyleQuiz = lazy(() => import("@/pages/StyleQuiz"));
 const Onboarding = lazy(() => import("@/pages/Onboarding"));
 const Install = lazy(() => import("@/pages/Install"));
+const Blog = lazy(() => import("@/pages/Blog"));
+const BlogPost = lazy(() => import("@/pages/BlogPost"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 const PageLoader = () => (
