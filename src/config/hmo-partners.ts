@@ -1,19 +1,36 @@
 import anchor from "@/assets/hmo-logos/anchor.png";
 import avon from "@/assets/hmo-logos/avon.png";
 import axaMansard from "@/assets/hmo-logos/axa-mansard.png";
+import capitolHill from "@/assets/hmo-logos/capitol-hill.png";
+import centuryMedicaid from "@/assets/hmo-logos/century-medicaid.svg";
 import clearline from "@/assets/hmo-logos/clearline.png";
+import dotHmo from "@/assets/hmo-logos/dot-hmo.svg";
+import fountain from "@/assets/hmo-logos/fountain.png";
+import greenfield from "@/assets/hmo-logos/greenfield.png";
 import hallmark from "@/assets/hmo-logos/hallmark.png";
+import hci from "@/assets/hmo-logos/hci.png";
 import healthassur from "@/assets/hmo-logos/healthassur.png";
 import hygeia from "@/assets/hmo-logos/hygeia.png";
+import hyssop from "@/assets/hmo-logos/hyssop.png";
 import leadway from "@/assets/hmo-logos/leadway-health.png";
+import mediplan from "@/assets/hmo-logos/mediplan.png";
 import metroHealth from "@/assets/hmo-logos/metro-health.png";
 import nemHealth from "@/assets/hmo-logos/nem-health.jpg";
 import nnpc from "@/assets/hmo-logos/nnpc.png";
+import nonsuch from "@/assets/hmo-logos/nonsuch.png";
 import novo from "@/assets/hmo-logos/novo.webp";
+import oceanic from "@/assets/hmo-logos/oceanic-health.png";
+import prohealth from "@/assets/hmo-logos/prohealth.png";
 import redcare from "@/assets/hmo-logos/redcare.png";
+import regenix from "@/assets/hmo-logos/regenix.svg";
 import reliance from "@/assets/hmo-logos/reliance.svg";
+import rothauge from "@/assets/hmo-logos/rothauge.png";
+import serene from "@/assets/hmo-logos/serene.png";
 import springtide from "@/assets/hmo-logos/springtide.jpeg";
+import sterlingHealth from "@/assets/hmo-logos/sterling-health.jpg";
+import unitedHealthcare from "@/assets/hmo-logos/united-healthcare.svg";
 import venus from "@/assets/hmo-logos/venus.png";
+import wellness from "@/assets/hmo-logos/wellness.png";
 
 export interface HmoPartner {
   name: string;
@@ -38,29 +55,29 @@ export const hmoPartners: HmoPartner[] = [
   { name: "Springtide HMO", logo: springtide, website: "https://springtidehmo.com" },
   { name: "Venus Medicare", logo: venus, website: "https://venusmedicare.com" },
   { name: "Health-Assur", logo: healthassur, website: "https://healthassur.com" },
-  // Text-only partners (logos pending sourcing from each provider)
-  { name: "Mediplan" },
-  { name: "Capitol Hill" },
+  { name: "Mediplan HMO", logo: mediplan, website: "https://mediplanhealthcare.com" },
+  { name: "Capitol Hill", logo: capitolHill, website: "https://capitolhillhospitals.com.ng" },
+  { name: "Century Medicaid", logo: centuryMedicaid, website: "https://centurymedicaid.org" },
+  { name: "Nonsuch HMO", logo: nonsuch, website: "https://nonsuchmedicare.com" },
+  { name: "ProHealth HMO", logo: prohealth, website: "https://www.prohealthhmo.com" },
+  { name: "Wellness Healthcare", logo: wellness, website: "https://www.wellnesshealthcare.com.ng" },
+  { name: "Serene Healthcare", logo: serene, website: "https://serenehealthcare.org" },
+  { name: "United Healthcare", logo: unitedHealthcare, website: "https://unitedhealthcare-ng.com" },
+  { name: "Sterling Health", logo: sterlingHealth, website: "https://sterlinghealthmcs.com" },
+  { name: "Regenix", logo: regenix, website: "https://regenixhealthcare.com" },
+  { name: "Rothauge", logo: rothauge, website: "https://rothaugehealth.com" },
+  { name: "Oceanic Health", logo: oceanic, website: "https://oceanichealth.com" },
+  { name: "DOT HMO", logo: dotHmo, website: "https://www.dothmo.co" },
+  { name: "HCI Healthcare", logo: hci, website: "https://www.hcihealthcare.ng" },
+  { name: "Hyssop Health", logo: hyssop, website: "https://hyssophmo.com" },
+  { name: "Greenfield Health", logo: greenfield, website: "http://greenfieldhmo.com" },
+  { name: "Fountain Healthcare", logo: fountain, website: "https://fountainhealthcareng.com" },
+  // Remaining partners with no cleanly sourced logo
   { name: "Swift Health" },
-  { name: "Century Medic Aid" },
-  { name: "Nonsuch HMO" },
   { name: "First Guarantee HMO" },
   { name: "UNIC Insurance" },
-  { name: "ProHealth HMO" },
-  { name: "Wellness Healthcare" },
-  { name: "Serene Healthcare" },
   { name: "Twins Medium Clinic" },
-  { name: "United Healthcare" },
-  { name: "Sterling Health" },
-  { name: "Regenix" },
-  { name: "Rothauge" },
   { name: "Life Action Plus" },
-  { name: "Oceanic Health" },
-  { name: "DOT HMO" },
-  { name: "HCI Healthcare" },
-  { name: "Hyssop Health" },
   { name: "Gorah Medicare" },
-  { name: "Greenfield Health" },
-  { name: "Fountain Healthcare" },
   { name: "Roding Healthcare" },
 ];
