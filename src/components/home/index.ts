@@ -10,3 +10,7 @@ export { BranchPreview } from "./BranchPreview";
 export { PartnershipBanner } from "./PartnershipBanner";
 export { TestimonialsSection } from "./TestimonialsSection";
 export { TeamGallery } from "./TeamGallery";
+export { BlogPreview } from "./BlogPreview";
+export { ProjectsGallery } from "./ProjectsGallery";
+export { CommitmentToExcellence } from "./CommitmentToExcellence";
+export { FinalCTA } from "./FinalCTA";
