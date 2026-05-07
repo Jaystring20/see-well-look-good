@@ -1,46 +1,41 @@
-# HMO Partners — Real Brand Logos
+# Source Remaining HMO Logos via Firecrawl
 
 ## Goal
-Replace the generic hospital-icon tiles on `/partners` with actual HMO brand logos, matching the look-and-feel of the original WordPress site but at higher quality.
+Replace the 24 text-only HMO partner entries in `src/config/hmo-partners.ts` with real brand logos wherever a clean asset can be sourced.
 
-## Approach (a + b combined)
-1. **Primary source (a):** Pull each HMO logo directly from the official brand site (or press kit / Brandfetch) for the cleanest, highest-resolution version.
-2. **Fallback (b):** For any HMO whose official logo can't be sourced cleanly (broken site, low-res only, ambiguous brand), mirror the exact logo used on the old WordPress `soteriaeyeclinic.com/partners` page so the user sees what they're used to.
+## Remaining text-only partners (24)
+Mediplan, Capitol Hill, Swift Health, Century Medic Aid, Nonsuch HMO, First Guarantee HMO, UNIC Insurance, ProHealth HMO, Wellness Healthcare, Serene Healthcare, Twins Medium Clinic, United Healthcare, Sterling Health, Regenix, Rothauge, Life Action Plus, Oceanic Health, DOT HMO, HCI Healthcare, Hyssop Health, Gorah Medicare, Greenfield Health, Fountain Healthcare, Roding Healthcare.
 
-## Steps
+## Approach
 
-1. **Source logos (~40 HMOs)**
-   - Use Firecrawl + direct fetch to pull from official sites first.
-   - Fall back to Wayback Machine snapshots of `soteriaeyeclinic.com/partners` for any missing ones.
-   - Normalize to ~400px wide PNG, transparent background where possible.
+1. **Resolve official domains** for each partner via Firecrawl `search` (Nigeria-scoped queries like `"<name> HMO Nigeria"`). Prefer `.com.ng` / `.com` corporate sites. Fall back to a Wayback snapshot of the old `soteriaeyeclinic.com/partners` page for any name we can't find.
 
-2. **Storage bucket**
-   - Create `partner-logos` Supabase storage bucket (public read, admin write).
-   - Upload all normalized logos with stable slugs (e.g. `hygeia.png`, `axa-mansard.png`).
+2. **Extract logo URL** per partner using Firecrawl `scrape` with the `branding` format (returns `branding.logo` / `images.logo`). If branding fails, scrape the homepage HTML and pick the header `<img>` matching `logo`.
 
-3. **Static config**
-   - Create `src/config/hmo-partners.ts` with array of `{ id, name, slug, logo_url, website_url, display_order }`.
-   - No admin UI — logos rarely change; static config keeps it simple.
+3. **Download & normalize**
+   - Save each asset to `src/assets/hmo-logos/<slug>.<ext>`.
+   - Keep original format if PNG/SVG/WEBP with transparency; otherwise convert to PNG.
+   - Skip anything that comes back as a favicon (<64px), placeholder, or 404 — leave that partner as text-only.
 
-4. **UI rebuild — `src/pages/Partners.tsx`**
-   - Replace icon-tile grid with proper logo grid:
-     - White card background, `object-contain`, fixed ~80px height
-     - Grayscale at rest → full color on hover
-     - Responsive: 2 cols mobile → 6 cols desktop
-   - Keep the "Don't see your HMO?" contact line.
+4. **Update `src/config/hmo-partners.ts`**
+   - Add `import` + `{ logo, website }` for every successfully sourced partner.
+   - Keep the `HmoPartner` interface and ordering intact.
+   - Any partner we couldn't source stays text-only (the existing UI already handles that gracefully).
 
 5. **QA**
-   - Verify no 404s, no stretched/pixelated logos.
-   - Check at 902×575 (current preview) and ~375px mobile.
-   - Confirm each logo recognizable, not a favicon.
+   - Verify build has no missing-asset imports.
+   - Visit `/partners`, confirm new logos render at the correct size (max-h-14, object-contain, grayscale → color on hover) at 902×575 and ~375px.
+   - Confirm no broken images, no stretched logos, no oversized SVGs.
 
 ## Files touched
-- New: `src/config/hmo-partners.ts`
-- New: migration creating `partner-logos` bucket + RLS
-- Edited: `src/pages/Partners.tsx`
-- Uploaded: ~40 logo PNGs to `partner-logos` bucket
+- New asset files under `src/assets/hmo-logos/` (up to 24, however many we successfully source)
+- Edited: `src/config/hmo-partners.ts`
 
-## What stays unchanged
+## Unchanged
+- `src/pages/Partners.tsx` (UI already supports both logo and text-only modes)
 - M&H Eyewear strategic partner section
-- "Become a Partner" CTA
-- Page hero / SEO
+- Any partner whose logo can't be cleanly sourced (stays text-only)
+
+## Notes
+- Uses the existing Firecrawl connection.
+- No DB / migration changes — logos remain bundled assets via Vite imports for cache-busting and offline support.
