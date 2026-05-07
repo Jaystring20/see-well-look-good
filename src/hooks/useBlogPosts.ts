@@ -1,5 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase as _supabase } from "@/integrations/supabase/client";
+// Cast to any until generated types include blog_posts table
+const supabase = _supabase as any;
 
 export interface BlogPost {
   id: string;
