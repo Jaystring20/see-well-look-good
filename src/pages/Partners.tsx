@@ -4,25 +4,15 @@ import { Footer } from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Handshake, Eye, Glasses, Shield, Heart, Hospital } from "lucide-react";
+import { Handshake, Eye, Glasses, Shield, Heart } from "lucide-react";
 import mhLogo from "@/assets/mh-logo.png";
+import { hmoPartners } from "@/config/hmo-partners";
 
 const Partners = () => {
   useSEO({
     title: "Our Partners – Soteria Eye Clinic",
     description: "Soteria Eye Clinic partners with M&H Eyewear and 35+ leading HMO providers to deliver comprehensive eye care across Nigeria.",
   });
-
-  const hmoPartners = [
-    "Mediplan", "Capitol Hill", "Redcare", "Swift Health", "Century Medic Aid",
-    "Nonsuch", "First Guaranty", "UNIC Insurance", "AXA Mansard", "Leadway Assurance",
-    "Anchor", "Hygeia", "Reliance", "Novo Health Africa", "Avon",
-    "Wellness Healthcare", "Serene Healthcare", "Twins Medium Clinic", "Nem Health", "Pro Health",
-    "HEALTH-ASSUR", "NNPC", "Metro Health", "Clearline", "Regenix",
-    "Rothauge", "VenusMedicare", "United Healthcare", "Sterling Health", "Springtide",
-    "Life Action Plus", "Oceanic", "Hallmark", "DOT HMO", "HCI Healthcare",
-    "Hyssop Health", "Gorah", "Greenfield", "Fountain", "Roding",
-  ];
 
   return (
     <div className="min-h-screen bg-background">
