@@ -5,10 +5,14 @@ import {
   TrustBadges,
   ServicesOverview,
   WhyChooseSoteria,
+  CommitmentToExcellence,
   BranchPreview,
   PartnershipBanner,
   TestimonialsSection,
   TeamGallery,
+  ProjectsGallery,
+  BlogPreview,
+  FinalCTA,
 } from "@/components/home";
 import { useSEO } from "@/hooks/useSEO";
 import { JsonLd } from "@/components/seo";
