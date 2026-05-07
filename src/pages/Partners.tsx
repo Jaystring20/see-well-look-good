@@ -4,25 +4,15 @@ import { Footer } from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Handshake, Eye, Glasses, Shield, Heart, Hospital } from "lucide-react";
+import { Handshake, Eye, Glasses, Shield, Heart } from "lucide-react";
 import mhLogo from "@/assets/mh-logo.png";
+import { hmoPartners } from "@/config/hmo-partners";
 
 const Partners = () => {
   useSEO({
     title: "Our Partners – Soteria Eye Clinic",
     description: "Soteria Eye Clinic partners with M&H Eyewear and 35+ leading HMO providers to deliver comprehensive eye care across Nigeria.",
   });
-
-  const hmoPartners = [
-    "Mediplan", "Capitol Hill", "Redcare", "Swift Health", "Century Medic Aid",
-    "Nonsuch", "First Guaranty", "UNIC Insurance", "AXA Mansard", "Leadway Assurance",
-    "Anchor", "Hygeia", "Reliance", "Novo Health Africa", "Avon",
-    "Wellness Healthcare", "Serene Healthcare", "Twins Medium Clinic", "Nem Health", "Pro Health",
-    "HEALTH-ASSUR", "NNPC", "Metro Health", "Clearline", "Regenix",
-    "Rothauge", "VenusMedicare", "United Healthcare", "Sterling Health", "Springtide",
-    "Life Action Plus", "Oceanic", "Hallmark", "DOT HMO", "HCI Healthcare",
-    "Hyssop Health", "Gorah", "Greenfield", "Fountain", "Roding",
-  ];
 
   return (
     <div className="min-h-screen bg-background">
@@ -127,16 +117,44 @@ const Partners = () => {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-              {hmoPartners.map((partner) => (
-                <Card key={partner} className="hover:shadow-md transition-all hover:border-primary/20">
-                  <CardContent className="p-4 flex items-center gap-3">
-                    <div className="shrink-0 w-8 h-8 rounded-lg bg-secondary flex items-center justify-center">
-                      <Hospital className="h-4 w-4 text-primary" />
-                    </div>
-                    <p className="font-medium text-foreground text-xs sm:text-sm leading-tight">{partner}</p>
+              {hmoPartners.map((partner) => {
+                const inner = (
+                  <CardContent className="p-4 h-24 flex items-center justify-center">
+                    {partner.logo ? (
+                      <img
+                        src={partner.logo}
+                        alt={`${partner.name} logo`}
+                        loading="lazy"
+                        className="max-h-14 max-w-full object-contain grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all"
+                      />
+                    ) : (
+                      <p className="text-center font-medium text-foreground text-sm leading-tight">
+                        {partner.name}
+                      </p>
+                    )}
                   </CardContent>
-                </Card>
-              ))}
+                );
+                return (
+                  <Card
+                    key={partner.name}
+                    className="bg-white hover:shadow-md hover:border-primary/30 transition-all"
+                  >
+                    {partner.website ? (
+                      <a
+                        href={partner.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={partner.name}
+                        aria-label={partner.name}
+                      >
+                        {inner}
+                      </a>
+                    ) : (
+                      inner
+                    )}
+                  </Card>
+                );
+              })}
             </div>
 
             <div className="text-center mt-8">
