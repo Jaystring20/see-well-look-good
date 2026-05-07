@@ -41,6 +41,8 @@ const App = () => {
         <BrowserRouter>
           <MetaPixelTracker />
           <AppRoutes />
+          <StickyWhatsApp />
+          <CookieConsent />
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
