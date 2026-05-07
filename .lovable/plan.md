@@ -1,132 +1,109 @@
+# Phase 2 — What's Still Missing From the WordPress Site
 
+I re-crawled the WordPress site (via Wayback) and compared it to what's already in the Lovable project. Here's what is **still missing** or could be **made significantly better**.
 
-# WordPress Content & Image Extraction + M&H Cleanup
+## What's already done (skipping)
+Hero tagline, HMO carousel content, basic team gallery, 2 testimonials, About mission/vision, 4 contact addresses, WhatsApp number, "Why Choose" 4 pillars, services overview (4 cards).
 
-## What we're doing
-Extracting real photos and content from the WordPress site (soteriaeyeclinic.com) into the Lovable project, and cleaning up all remaining M&H Eyewear references.
+---
 
-## Real Images Extracted from WordPress
+## What's missing — to extract & improve
 
-The WordPress site uses lazy-loaded images. Here are the actual image URLs I found:
+### 1. Blog / Articles section (NEW — high value)
+WordPress has a real blog with at least 3 published articles:
+- *Photochromic Lenses: The Smart Way to See Clearly Indoors and Out in Nigeria's Changing Light*
+- *Eye Health Mistakes Nigerians Make Every Day Without Knowing*
+- *7 Signs You Need an Eye Test But Keep Ignoring in Nigeria*
 
-**Hero backgrounds** (from HTML data attributes):
-- `https://soteriaeyeclinic.com/wp-content/uploads/2025/06/bg-i-1024x681-1.jpg.webp`
-- `https://soteriaeyeclinic.com/wp-content/uploads/2025/06/bg-ii-1024x680-1.jpg.webp`
+**Plan:**
+- New page `src/pages/Blog.tsx` (list) + `src/pages/BlogPost.tsx` (detail with slug route)
+- New component `src/components/home/BlogPreview.tsx` showing 3 latest cards on homepage
+- Store posts in a new `blog_posts` table (Lovable Cloud) with: `slug, title, excerpt, cover_image, body_markdown, published_at, author`
+- Seed with the 3 articles (full body text fetched from Wayback in follow-up scrapes)
+- Admin: simple CRUD page `src/pages/admin/BlogPosts.tsx` so the clinic can publish more articles
+- Add "Blog" link to MainNav and Footer
 
-**About page**:
-- `https://soteriaeyeclinic.com/wp-content/uploads/2025/06/IMG_55041-1-scaled.jpg` (clinic/story photo)
+### 2. Detailed Services page upgrade
+Current `EyeCare.tsx` has generic services. WordPress `/services/` has rich, specific copy with bulleted sub-services for each category (e.g. Outpatient: conjunctivitis, styes, keratitis, foreign body removal, eyelid cyst drainage; Computerized Exams: refractive errors, intraocular pressure, retinal/optic nerve scans).
 
-**Team photos** (linked in gallery):
-- `https://soteriaeyeclinic.com/wp-content/uploads/2025/08/PHOTO-2025-08-27-17-31-17.jpg`
-- `https://soteriaeyeclinic.com/wp-content/uploads/2025/07/TRI_8921-Copy-scaled.jpg`
-- `https://soteriaeyeclinic.com/wp-content/uploads/2025/08/PHOTO-2025-08-27-17-29-17.jpg`
-- `https://soteriaeyeclinic.com/wp-content/uploads/2025/07/TRI_9133-scaled.jpg`
-- `https://soteriaeyeclinic.com/wp-content/uploads/2025/07/TRI_9111-scaled.jpg`
-- `https://soteriaeyeclinic.com/wp-content/uploads/2025/08/PHOTO-2025-08-27-17-29-17-2.jpg`
-- `https://soteriaeyeclinic.com/wp-content/uploads/2025/07/TRI_8976-scaled.jpg`
-- `https://soteriaeyeclinic.com/wp-content/uploads/2025/06/TRI_8907-681x1024-1.jpg`
-- `https://soteriaeyeclinic.com/wp-content/uploads/2025/07/TRI_8933-scaled.jpg`
-- `https://soteriaeyeclinic.com/wp-content/uploads/2025/07/TRI_8937-scaled.jpg`
-- `https://soteriaeyeclinic.com/wp-content/uploads/2025/06/about-us-768x1154-1.jpg`
+**Plan:** Rewrite `src/pages/EyeCare.tsx` with the 6 WordPress service categories, each with detailed sub-bullet lists, real WordPress imagery (`services-1-1.jpg` … `services-6-1.jpg`), and a "15+ Years of Experience" stat band.
 
-**HMO partner logos** (actual URLs, not lazy-loaded SVG placeholders):
-- `https://soteriaeyeclinic.com/wp-content/uploads/2025/07/Nonsuch...`, First Guaranty, UNIC, AXA Mansard, Leadway, Anchor, Hygeia, Reliance, Novo Health, Avon, Wellness, Serene, Twins Medium, Nem Health (and more with lazy-loaded placeholders)
+### 3. Sticky WhatsApp floating button (NEW)
+WordPress has a persistent WhatsApp sticky button in the bottom-right linking to `wa.me/08063363506?text=Hi`.
 
-## Implementation Plan
+**Plan:** New `src/components/StickyWhatsApp.tsx` mounted globally in `App.tsx`. Branded green pill, hover label, hidden on admin routes.
 
-### Phase 1: Homepage — Use Real WordPress Images (~3 files)
+### 4. Booking popup form (improve current Booking page)
+WordPress has a popup booking form with these specific fields that aren't all in our flow:
+- Service dropdown (6 specific WP services)
+- Location dropdown (Lagos, Warri, Uyo, Delta)
+- Preferred Date & Time
+- First name, Last name, Email, Phone
+- Additional Note/Concern
+- "How Did You Hear About Us?" (Google, Social, Referral, Walk-in, Other)
 
-**`HeroSection.tsx`**:
-- Replace `hero-eye-care.jpg` with the real WordPress hero background image URL
-- Update tagline to **"Your Total Eye Care Our Responsibility"** (matching WordPress)
-- Update subtitle to WordPress copy
+**Plan:** Add `BookingQuickModal` component triggered from a "Book a Consultation" button in the top nav (matches WP behavior), reusing existing booking submit logic. Add "How did you hear about us" field to existing Booking page + DB.
 
-**New `src/components/home/TeamGallery.tsx`**:
-- Create a team photo gallery section using the 10 real team photos from WordPress
-- Grid layout with hover effects
+### 5. "Our Stunning Projects" gallery (NEW)
+WordPress has a Projects section showing photochromic lenses + Soteria banner imagery.
 
-**New `src/components/home/TestimonialsSection.tsx`**:
-- Add real testimonials from WordPress (Jackson Janny, Obiajuru Evangeline)
+**Plan:** New `src/components/home/ProjectsGallery.tsx` — visual showcase grid with 4-6 real clinic/product photos from WP uploads. Sits between TeamGallery and Testimonials.
 
-**`Index.tsx`**:
-- Add TeamGallery, TestimonialsSection, and BlogPreview sections
-- Add CTA section: "Ready to transform your vision?"
+### 6. Final CTA band (NEW)
+WordPress closes the homepage with: *"Ready to transform your vision? Taking care of your eyes is one decision you'll never regret. Book your visit today and experience expert eye care in a warm, professional setting."*
 
-### Phase 2: About Page — Real Content & Photos (~1 file)
+**Plan:** New `src/components/home/FinalCTA.tsx` — full-width navy band with the WP copy + "Book an Appointment" button, placed just above the Footer on `Index.tsx`.
 
-**`About.tsx`**:
-- Use the real clinic photo (`IMG_55041-1-scaled.jpg`) 
-- Update stats to WordPress values: 15 years, 3K+ satisfied clients, 75 team members
-- Add real team members: Dr Mac-Asore (Medical Director), Mrs Harriet Mac-Asore (CEO)
-- Add mission/vision from WordPress
-- Add "Why Choose Us" list from WordPress
+### 7. Cookie consent banner (NEW)
+WordPress has a cookie consent banner with Preferences/Reject/Accept All. We currently have none.
 
-### Phase 3: Partners Page — Full 35+ HMO List (~1 file)
+**Plan:** New `src/components/CookieConsent.tsx` — minimal localStorage-backed banner mounted in `App.tsx`, links to existing `/privacy` page.
 
-**`Partners.tsx`**:
-- Expand from 6 placeholder HMOs to the full 35+ from WordPress
-- Use real HMO logo URLs where available, icon fallback for lazy-loaded ones
-- Fix: still imports `mh-logo.png` — update to use M&H logo correctly for partnership section
+### 8. More testimonials + video testimonial slot
+WordPress has 2 written testimonials + 2 "Play" video tiles. Currently we have 3 written.
 
-### Phase 4: Contact Page — Real Addresses (~1 file)
+**Plan:** Extend `TestimonialsSection` to support a `videoUrl` field; add 2 video testimonial cards (placeholder thumbnail + play overlay) ready for the clinic to drop YouTube/MP4 links later.
 
-**`Contact.tsx`**:
-- Fix SEO from "M&H Eyewear" to "Soteria Eye Clinic"
-- Add all 4 real office addresses from WordPress footer:
-  - **Lagos**: Atlantic Shopping & Ent. Centre, Chevron Drive, Lekki
-  - **Corporate/Delta**: Shop 53A Delta Mall, Shoprite, Effurun
-  - **Uyo**: Tropicana Mall, Shop GBA, Udo-Udoma Avenue
-  - **Head Office**: 28 Kotie Street Off Okumagba, Warri
-- Email: info@soteriaeyeclinic.com
-- Phone: 08063363506
-- WhatsApp link: wa.me/08063363506
+### 9. "Our Commitment to Excellence" 3-pillar block
+WordPress has an extra trust block beyond the 4-pillar one we already have:
+- Expertise & Experience
+- Customized Solutions
+- Sustainable Practices (modern equipment & evidence-based techniques)
 
-### Phase 5: Remaining M&H References Cleanup (~15 files)
+**Plan:** New `src/components/home/CommitmentToExcellence.tsx` — 3-column section placed between WhyChooseSoteria and TestimonialsSection.
 
-Fix all stale "M&H" references found across 42 files:
+### 10. Footer enhancements
+Add: WhatsApp link, blog link, services quick-links, opening hours, newsletter signup ("Want Clearer Vision & Better Eye Health?" — WP has this).
 
-| File | Fix |
-|------|-----|
-| `Contact.tsx` | SEO title/description |
-| `Branches.tsx` | SEO + body text |
-| `Booking.tsx` | SEO |
-| `Signup.tsx` | SEO |
-| `TryOn.tsx` | SEO |
-| `FAQ.tsx` | SEO (likely) |
-| `Returns.tsx` | SEO (likely) |
-| `SettingsSection.tsx` | "M&H Eyewear" → "Soteria Eye Clinic" |
-| `MobileNav.tsx` | Replace mh-logo imports with soteria-logo |
-| `MobileTopBar.tsx` | Update M&H external link label |
-| `InstallPrompt.tsx` | App name |
-| `Partners.tsx` | mh-logo import (keep as-is for partnership) |
-| `send-tryon-result/index.ts` | Email text |
-| `meta-product-feed/index.ts` | Brand fallback |
-| `EditProductDialog.tsx` | Brand line labels |
-| `SortableCategoryRow.tsx` | Brand labels |
-| `Products.tsx` admin | Brand filter labels |
+---
 
-### Phase 6: Services Overview — Match WordPress (~1 file)
+## Files Summary
 
-**`ServicesOverview.tsx`**:
-- Update to match WordPress services: Doctor Consultation, Outpatient Clinic, Community Outreach, Computerized Eye Tests
-- Use real descriptions from WordPress
+**New (~10):**
+- `src/pages/Blog.tsx`, `src/pages/BlogPost.tsx`, `src/pages/admin/BlogPosts.tsx`
+- `src/components/home/BlogPreview.tsx`
+- `src/components/home/ProjectsGallery.tsx`
+- `src/components/home/FinalCTA.tsx`
+- `src/components/home/CommitmentToExcellence.tsx`
+- `src/components/StickyWhatsApp.tsx`
+- `src/components/CookieConsent.tsx`
+- `src/components/booking/BookingQuickModal.tsx`
 
-### Phase 7: WhyChooseSoteria — Match WordPress (~1 file)
+**Modified (~8):**
+- `src/pages/EyeCare.tsx` — full WP service rewrite
+- `src/pages/Index.tsx` — wire new sections
+- `src/pages/Booking.tsx` — add "How did you hear" field
+- `src/components/home/TestimonialsSection.tsx` — video support
+- `src/components/home/index.ts` — exports
+- `src/components/Footer.tsx` — quick links + newsletter
+- `src/components/navigation/MainNav.tsx` — Blog link + Book button
+- `src/App.tsx` — mount StickyWhatsApp + CookieConsent
+- `src/routes/public.routes.tsx` + `admin.routes.tsx` — Blog routes
 
-**`WhyChooseSoteria.tsx`**:
-- Update trust points to match WordPress:
-  - Accessible Eye Care for All
-  - Certified Optometrists & Specialists
-  - 3 Strategic Locations (Lagos, Delta, Uyo)
-  - Personalized Eye Care Experience
-- Add "Our Commitment to Excellence" subsection
+**Database:**
+- New `blog_posts` table + RLS (public read, admin write)
+- Add `referral_source` column to existing `appointments` table
+- Storage bucket `blog-images` for cover uploads
 
-## What stays unchanged
-- Admin panel (shared backend)
-- All database/auth integrations
-- Cart/checkout flow
-- Footer (already updated)
-- Navigation structure (already updated)
-
-## Total: ~20 files modified, ~2 new components created
-
+## Result
+The Lovable site will fully match-and-surpass the WordPress site: real blog with admin CMS, deeper services content, sticky WhatsApp, projects gallery, cookie consent, video testimonials, plus everything Lovable already adds (eyewear store, virtual try-on, dashboard, online ordering) that the WP site never had.
