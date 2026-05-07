@@ -66,5 +66,7 @@ export const publicRoutes = [
   <Route key="/style-quiz" path="/style-quiz" element={withSuspense(StyleQuiz)} />,
   <Route key="/onboarding" path="/onboarding" element={withSuspense(Onboarding)} />,
   <Route key="/install" path="/install" element={withSuspense(Install)} />,
+  <Route key="/blog" path="/blog" element={withSuspense(Blog)} />,
+  <Route key="/blog/:slug" path="/blog/:slug" element={withSuspense(BlogPost)} />,
   <Route key="*" path="*" element={withSuspense(NotFound)} />,
 ];
