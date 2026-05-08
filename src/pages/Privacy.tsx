@@ -101,7 +101,7 @@ const Privacy = () => {
                   If you have questions about this Privacy Policy, please contact us at:
                 </p>
                 <p className="text-muted-foreground">
-                  Email: info@mheyewear.com<br />
+                  Email: info@mandheyewear.com<br />
                   Phone: 08063363506
                 </p>
               </section>

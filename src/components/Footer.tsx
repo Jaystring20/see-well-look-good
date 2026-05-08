@@ -134,7 +134,7 @@ export const Footer = () => {
             
             {/* M&H Eyewear partner link */}
             <a 
-              href="https://mheyewear.com" 
+              href="https://mandheyewear.com" 
               target="_blank" 
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm text-accent hover:text-accent/80 transition-colors mb-6"

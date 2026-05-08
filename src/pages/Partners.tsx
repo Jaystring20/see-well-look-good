@@ -96,7 +96,7 @@ const Partners = () => {
 
                     <div className="pt-2">
                       <Button variant="outline" asChild className="border-accent text-accent hover:bg-accent/10">
-                        <a href="https://mheyewear.com" target="_blank" rel="noopener noreferrer">
+                        <a href="https://mandheyewear.com" target="_blank" rel="noopener noreferrer">
                           Visit M&H Eyewear →
                         </a>
                       </Button>

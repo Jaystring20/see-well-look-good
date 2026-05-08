@@ -53,7 +53,7 @@ const Eyewear = () => {
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                  <a href="https://mheyewear.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                  <a href="https://mandheyewear.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                     Shop M&H Eyewear
                     <ArrowSquareOut weight="bold" className="h-4 w-4" />
                   </a>
