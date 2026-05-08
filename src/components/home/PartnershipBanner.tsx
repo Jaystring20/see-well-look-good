@@ -32,7 +32,7 @@ export const PartnershipBanner = () => {
 
           {/* CTA */}
           <Button variant="outline" size="lg" asChild className="shrink-0 border-accent text-accent hover:bg-accent/10">
-            <a href="https://mheyewear.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+            <a href="https://mandheyewear.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
               Visit M&H Eyewear
               <ArrowRight weight="bold" className="h-4 w-4" />
             </a>

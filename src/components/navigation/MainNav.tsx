@@ -86,7 +86,7 @@ export const MainNav = () => {
 
             {/* Eyewear by M&H - External link */}
             <a
-              href="https://mheyewear.com"
+              href="https://mandheyewear.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-medium transition-smooth relative py-2 flex items-center gap-1 text-accent hover:text-accent/80"

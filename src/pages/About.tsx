@@ -213,7 +213,7 @@ const About = () => {
                       and fashion eyewear. Get your prescription from Soteria, then find your perfect frames through 
                       M&H's innovative virtual try-on technology and expert fitting services.
                     </p>
-                    <a href="https://mheyewear.com" target="_blank" rel="noopener noreferrer" className="inline-block text-accent text-sm font-medium hover:underline">
+                    <a href="https://mandheyewear.com" target="_blank" rel="noopener noreferrer" className="inline-block text-accent text-sm font-medium hover:underline">
                       Visit M&H Eyewear →
                     </a>
                   </div>
