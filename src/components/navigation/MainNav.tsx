@@ -144,9 +144,14 @@ export const MainNav = () => {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Button variant="ghost" size="sm" asChild className="text-foreground/70 hover:text-foreground">
-                <Link to="/login">Sign In</Link>
-              </Button>
+              <div className="flex items-center gap-1 ml-1">
+                <Button variant="ghost" size="sm" asChild className="text-foreground/70 hover:text-foreground">
+                  <Link to="/login">Sign In</Link>
+                </Button>
+                <Button size="sm" asChild>
+                  <Link to="/signup">Sign Up</Link>
+                </Button>
+              </div>
             ))}
           </div>
         </div>
