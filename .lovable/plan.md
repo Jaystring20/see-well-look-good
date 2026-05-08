@@ -1,56 +1,74 @@
-## Context
+## Premium Sign Up Page — Soteria Eye Clinic
 
-After comparing both projects, the booking *flow itself* is already identical between Visionary Eye Care and Soteria — same 4 steps + confirmation, same services list, same time slots, same data model and email/Meta-pixel hooks. Nothing is missing from Soteria functionally.
+Redesign `src/pages/Signup.tsx` into a high-end, two-column auth experience that feels like a clinic + eyewear brand rather than a generic form. Adds a **phone** field alongside name, email, and password.
 
-The real opportunity (and what will deliver the "looks much better" outcome) is a **UI/UX redesign of Soteria's booking page** in the clinical-blue brand, keeping all current logic intact.
+### Layout (desktop / lg+)
 
-## Steps preserved (no logic changes)
+```text
+┌────────────────────────────────┬───────────────────────────────┐
+│  BRAND PANEL (sticky)          │  SIGN UP CARD                 │
+│  gradient-hero (clinical blue) │  white/card surface           │
+│                                │                               │
+│  • Soteria mark + wordmark     │  Create your account          │
+│  • Headline:                   │  Join Soteria for premium     │
+│    "Clearer vision.            │  eye care & designer eyewear  │
+│     Sharper style."            │                               │
+│  • Sub copy                    │  [Continue with Google]       │
+│                                │  ─── or with email ───        │
+│  Trust strip:                  │  Full name                    │
+│  ✓ Board-certified optometrists│  Email                        │
+│  ✓ 40+ HMO partners            │  Phone (NG +234 prefix)       │
+│  ✓ 4 clinic locations          │  Password   (show/hide)       │
+│                                │  ☐ I agree to Terms & Privacy │
+│  Soft eye-iris/lens decorative │  [ Create account ]           │
+│  motif behind content          │  Already have an account? Sign in │
+└────────────────────────────────┴───────────────────────────────┘
+```
 
-1. Select Branch → 2. Choose Service → 3. Pick Date & Time → 4. Review & Confirm → 5. Confirmation
-- Auth-required gate, role-based "verification required" gate, and email/Meta-pixel side effects all stay exactly as today.
+On `< lg` viewports the brand panel collapses into a compact hero band above the card; the card stays full-width with comfortable padding.
 
-## UI/UX upgrade — Soteria brand
+### Form fields
 
-### 1. Two-column layout on desktop, stacked on mobile
-- **Left column (sticky):** Brand hero panel. Clinical-blue gradient (`--primary` → deeper shade), "Book Your Eye Exam" headline, supporting copy, trust strip ("15+ years • 7 branches • 40+ HMO partners"), small "Need help?" call-now block linking to the Soteria phone number.
-- **Right column:** the actual step card.
+| Field | Type | Validation |
+|---|---|---|
+| Full name | text | required, 2–80 chars, trimmed |
+| Email | email | required, valid email, ≤ 255 |
+| Phone | tel | required, NG format, 10–15 digits, accepts `+234` or `0` prefix |
+| Password | password | required, ≥ 8 chars, must contain letter + number; show/hide toggle; live strength meter (weak/fair/strong) |
+| Confirm password | password | must match |
+| Terms checkbox | required | links to /terms and /privacy |
 
-### 2. Refined progress indicator
-- Replace the round numbered chips with a slim **segmented progress bar** with step labels underneath ("Branch · Service · Date & Time · Review"). Active step in clinical blue, completed steps with a subtle check, upcoming muted. Animated fill on transition.
+Validation via **zod** + react-hook-form pattern already used in checkout. Inline field errors with destructive token; submit button disabled until valid.
 
-### 3. Step 1 — Branches as richer cards
-- Two-column grid on `sm+`. Each card shows: branch name, head-office badge, address, city/state, opening-hours hint, distance placeholder, and a hover/selected ring in primary blue with a soft shadow. Selected state uses a checkmark in the top-right corner.
+### Visual details (brand-aligned, semantic tokens only)
 
-### 4. Step 2 — Services as icon tiles
-- Drop the redundant Select dropdown (cards already cover it). Render services as a 2-column tile grid with a service-appropriate Phosphor icon (Eye, Stethoscope, Baby, Drop, Activity, UserCircle), title, duration pill, and a one-line description. Selected tile gets the primary-blue ring + check.
+- Brand panel uses `gradient-hero` with subtle radial glow, decorative blurred lens-shaped SVG in `accent` (M&H gold) at low opacity for the eyewear nod.
+- Card: `bg-card`, `rounded-2xl`, `shadow-elegant`, generous `p-8 sm:p-10`.
+- Inputs: 44px tall (`h-11`), `focus-glow`, leading icon (User / Mail / Phone / Lock from lucide) inside input.
+- Primary CTA: `variant="hero"`, full width, `h-12`, with `Loader2` spinner state.
+- Google button: outline variant with `GoogleLogo`, identical sizing.
+- Phone input: fixed `+234` chip on the left, numeric input on the right.
+- Password strength: 3-segment bar that fills with `primary` → `accent` → `primary` based on score.
+- Micro-interaction: card fades-in + lifts on mount (`appear` utility already in index.css).
 
-### 5. Step 3 — Calendar + time slots side-by-side
-- On `md+`, calendar on the left, time slots on the right in a clean grid with morning/afternoon section labels. Disabled past dates and Sundays remain. Selected time uses primary-blue filled button; available slots use outlined buttons with hover lift.
+### Behavior
 
-### 6. Step 4 — Polished review summary
-- Replace flat `bg-secondary/30` blocks with two cards: "Appointment Details" and "Patient Information", each with an icon header. Notes textarea gets a character counter. Primary CTA "Confirm Booking" becomes full-width on mobile.
+- Reuse `useAuth().signUp(email, password, fullName)` exactly as today.
+- After successful signUp, also `upsert` the phone number into `profiles` (table already has `phone` column) keyed by the new `user.id` returned from `signUp`. If the upsert fails, swallow silently and still navigate — onboarding can re-collect.
+- Keep Meta Pixel `trackCompleteRegistration()` and toast.
+- Keep invitation-email pre-fill flow (`?email=`) — when present, hide Google button and lock email field as today.
+- Redirect to `/onboarding` on success (unchanged).
+- Keep `useSEO` title/description.
 
-### 7. Step 5 — Celebratory confirmation
-- Larger success state: animated check-circle in a clinical-blue halo, appointment summary card, prominent "Add to Calendar" download (.ics) link, and two CTAs ("View My Appointments" and "Back to Home"). Email-sent reassurance line stays.
+### Files
 
-### 8. Sticky mobile action bar
-- On viewports < `md`, the Back / Continue buttons stick to the bottom of the screen above the bottom nav (`safe-area-bottom`), so the primary action is always reachable on long step content (especially the calendar + time slots).
+- **Edit** `src/pages/Signup.tsx` — full rewrite of the page body (logic preserved).
+- **No DB migration needed** — `profiles.phone` already exists.
+- **No new dependencies** — zod and react-hook-form are already in the project.
+- No changes to `Login.tsx` in this pass (can mirror the layout in a follow-up if you want symmetry).
 
-### 9. Auth & verification gates — brand polish
-- "Sign In Required" and "Account Verification Required" panels get the same brand hero treatment (clinical-blue gradient, refined typography), keeping the current redirect link `/login?redirect=/booking`.
+### Out of scope
 
-## Design tokens used
-
-All styling via existing semantic tokens — `--primary`, `--primary-foreground`, `--accent`, `--muted`, `--card`, `--border`, plus shadows already in `index.css`. No raw hex/HSL in components. If a clinical-blue gradient token doesn't exist, add `--gradient-clinical` to `index.css` and reference it.
-
-## Out of scope
-
-- No DB migrations, no edge-function changes, no new hooks.
-- No changes to Visionary or to other Soteria pages.
-- Calendar slot availability stays static (same `TIME_SLOTS`); real slot lookup is a separate future task.
-
-## Files to touch
-
-- `src/pages/Booking.tsx` — rewrite the JSX/layout; logic untouched.
-- `src/index.css` — add a `--gradient-clinical` token if missing.
-- (Optional) extract sub-components into `src/components/booking/` (`BookingProgress.tsx`, `BranchPickerCard.tsx`, `ServiceTile.tsx`, `TimeSlotGrid.tsx`, `BookingSummary.tsx`, `BookingHero.tsx`) to keep `Booking.tsx` under ~250 lines.
+- Phone OTP verification (email confirmation flow stays as-is).
+- Login page redesign.
+- New backend functions or RLS changes.
