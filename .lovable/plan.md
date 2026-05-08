@@ -1,74 +1,44 @@
-## Premium Sign Up Page — Soteria Eye Clinic
+## Replicate Visionary Eye Care's Branches Page for Soteria
 
-Redesign `src/pages/Signup.tsx` into a high-end, two-column auth experience that feels like a clinic + eyewear brand rather than a generic form. Adds a **phone** field alongside name, email, and password.
+Port the entire Branches experience from "Visionary Eye Care" into this project, keeping the same structure, components and interactions, but in **Soteria's clinical-blue brand voice** (no M&H/eyewear copy on this page — Soteria is a clinic).
 
-### Layout (desktop / lg+)
+### What gets ported
 
-```text
-┌────────────────────────────────┬───────────────────────────────┐
-│  BRAND PANEL (sticky)          │  SIGN UP CARD                 │
-│  gradient-hero (clinical blue) │  white/card surface           │
-│                                │                               │
-│  • Soteria mark + wordmark     │  Create your account          │
-│  • Headline:                   │  Join Soteria for premium     │
-│    "Clearer vision.            │  eye care & designer eyewear  │
-│     Sharper style."            │                               │
-│  • Sub copy                    │  [Continue with Google]       │
-│                                │  ─── or with email ───        │
-│  Trust strip:                  │  Full name                    │
-│  ✓ Board-certified optometrists│  Email                        │
-│  ✓ 40+ HMO partners            │  Phone (NG +234 prefix)       │
-│  ✓ 4 clinic locations          │  Password   (show/hide)       │
-│                                │  ☐ I agree to Terms & Privacy │
-│  Soft eye-iris/lens decorative │  [ Create account ]           │
-│  motif behind content          │  Already have an account? Sign in │
-└────────────────────────────────┴───────────────────────────────┘
-```
+1. **`src/pages/Branches.tsx`** — rewrite to mirror Visionary's flow:
+   - Branch cards grid (1 / 2 / 3 columns responsive)
+   - Click a card → highlights that branch on the map below
+   - Eye icon on hover → opens a detail dialog with full info + actions
+   - Map under the grid centred on the highlighted (or default head-office) branch
+   - Expansion CTA at the bottom
 
-On `< lg` viewports the brand panel collapses into a compact hero band above the card; the card stays full-width with comfortable padding.
+2. **New components** under `src/components/branches/`:
+   - `BranchCard.tsx` — replaces the existing horizontal card with the new **square (4:3) gradient tile** (centered name + address, head-office / flagship badges, hover Eye button, MapPin at bottom, active-ring state).
+   - `BranchDetailDialog.tsx` — modal with address, phone, email, hours, features, and 3 CTAs (Call, Get Directions, Book Appointment / Shop Eyewear).
+   - `BranchMap.tsx` — OpenStreetMap iframe with floating branch label; falls back to a "select a branch" empty state.
+   - `BranchExpansionCTA.tsx` — keep file name, but rebuild as the gradient-hero card with "Can't Find a Nearby Location?" heading and a Contact button (replaces current implementation).
+   - Delete `BranchMapPlaceholder.tsx` (replaced by `BranchMap.tsx`).
 
-### Form fields
+### Soteria-brand adaptations (no raw M&H copy)
 
-| Field | Type | Validation |
+| Where | Visionary text | Soteria text |
 |---|---|---|
-| Full name | text | required, 2–80 chars, trimmed |
-| Email | email | required, valid email, ≤ 255 |
-| Phone | tel | required, NG format, 10–15 digits, accepts `+234` or `0` prefix |
-| Password | password | required, ≥ 8 chars, must contain letter + number; show/hide toggle; live strength meter (weak/fair/strong) |
-| Confirm password | password | must match |
-| Terms checkbox | required | links to /terms and /privacy |
+| SEO title | M&H Eyewear Branches in Nigeria | Soteria Eye Clinic Branches in Nigeria |
+| Sub-headline | Find an M&H Eyewear location… | Find a Soteria Eye Clinic location across Lagos, Delta and Uyo |
+| Flagship badge | Flagship | Flagship Clinic (only when `is_mh_location` is true — kept since the data column exists) |
+| Detail dialog "Shop Eyewear" CTA | as-is | **Book Appointment** (Soteria prioritises clinical services; the M&H-flagship variant simply links to `/eyewear` partner page) |
+| Expansion CTA Contact button | unstyled link | links to `/contact` |
 
-Validation via **zod** + react-hook-form pattern already used in checkout. Inline field errors with destructive token; submit button disabled until valid.
+Visual tokens stay identical (uses existing `--primary`, `--accent`, `gradient-hero`, `gradient-subtle` which are already defined in `index.css`) — Soteria's clinical-blue primary will automatically theme the badges, ring, map label and CTA.
 
-### Visual details (brand-aligned, semantic tokens only)
+### Wiring details
 
-- Brand panel uses `gradient-hero` with subtle radial glow, decorative blurred lens-shaped SVG in `accent` (M&H gold) at low opacity for the eyewear nod.
-- Card: `bg-card`, `rounded-2xl`, `shadow-elegant`, generous `p-8 sm:p-10`.
-- Inputs: 44px tall (`h-11`), `focus-glow`, leading icon (User / Mail / Phone / Lock from lucide) inside input.
-- Primary CTA: `variant="hero"`, full width, `h-12`, with `Loader2` spinner state.
-- Google button: outline variant with `GoogleLogo`, identical sizing.
-- Phone input: fixed `+234` chip on the left, numeric input on the right.
-- Password strength: 3-segment bar that fills with `primary` → `accent` → `primary` based on score.
-- Micro-interaction: card fades-in + lifts on mount (`appear` utility already in index.css).
-
-### Behavior
-
-- Reuse `useAuth().signUp(email, password, fullName)` exactly as today.
-- After successful signUp, also `upsert` the phone number into `profiles` (table already has `phone` column) keyed by the new `user.id` returned from `signUp`. If the upsert fails, swallow silently and still navigate — onboarding can re-collect.
-- Keep Meta Pixel `trackCompleteRegistration()` and toast.
-- Keep invitation-email pre-fill flow (`?email=`) — when present, hide Google button and lock email field as today.
-- Redirect to `/onboarding` on success (unchanged).
-- Keep `useSEO` title/description.
-
-### Files
-
-- **Edit** `src/pages/Signup.tsx` — full rewrite of the page body (logic preserved).
-- **No DB migration needed** — `profiles.phone` already exists.
-- **No new dependencies** — zod and react-hook-form are already in the project.
-- No changes to `Login.tsx` in this pass (can mirror the layout in a follow-up if you want symmetry).
+- Use the existing `useBranches` hook from `@/hooks/useBranches` (Visionary uses `@/modules/branches/hooks/useBranches`; the Soteria hook returns the same `Branch` shape from the shared Supabase backend, so no schema work is needed).
+- `Branch` type imported from `@/hooks/useBranches` (current pattern).
+- The "Get Directions" button will open Google Maps with `https://www.google.com/maps/search/?api=1&query=…address…` (small UX improvement vs Visionary's no-op button).
+- The Detail dialog's secondary CTA links to `/booking` for clinical branches and `/eyewear` for M&H flagships.
 
 ### Out of scope
 
-- Phone OTP verification (email confirmation flow stays as-is).
-- Login page redesign.
-- New backend functions or RLS changes.
+- No DB migration (the `branches` table already has every field used: `is_head_office`, `is_mh_location`, `region`, `phone`, `email`, `hours_*`, `features`, `latitude`, `longitude`).
+- No changes to `useBranches`, navigation, or admin branches.
+- No copy changes outside the Branches page.
