@@ -133,7 +133,7 @@ const Signup = () => {
       try {
         await supabase
           .from("profiles")
-          .update({ phone: e164 })
+          .update({ phone_number: e164 })
           .eq("user_id", userId);
       } catch {
         /* non-fatal */
