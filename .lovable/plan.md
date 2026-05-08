@@ -1,41 +1,32 @@
-# Source Remaining HMO Logos via Firecrawl
-
 ## Goal
-Replace the 24 text-only HMO partner entries in `src/config/hmo-partners.ts` with real brand logos wherever a clean asset can be sourced.
 
-## Remaining text-only partners (24)
-Mediplan, Capitol Hill, Swift Health, Century Medic Aid, Nonsuch HMO, First Guarantee HMO, UNIC Insurance, ProHealth HMO, Wellness Healthcare, Serene Healthcare, Twins Medium Clinic, United Healthcare, Sterling Health, Regenix, Rothauge, Life Action Plus, Oceanic Health, DOT HMO, HCI Healthcare, Hyssop Health, Gorah Medicare, Greenfield Health, Fountain Healthcare, Roding Healthcare.
+When a user is not signed in, the header should surface both **Sign In** and **Sign Up** actions immediately, instead of only a single "Sign In" link. This removes a click for new visitors and makes account creation discoverable on the first page.
 
-## Approach
+## Changes
 
-1. **Resolve official domains** for each partner via Firecrawl `search` (Nigeria-scoped queries like `"<name> HMO Nigeria"`). Prefer `.com.ng` / `.com` corporate sites. Fall back to a Wayback snapshot of the old `soteriaeyeclinic.com/partners` page for any name we can't find.
+### 1. Desktop header — `src/components/navigation/MainNav.tsx`
 
-2. **Extract logo URL** per partner using Firecrawl `scrape` with the `branding` format (returns `branding.logo` / `images.logo`). If branding fails, scrape the homepage HTML and pick the header `<img>` matching `logo`.
+Replace the single logged-out `Sign In` ghost button with a pair of actions:
 
-3. **Download & normalize**
-   - Save each asset to `src/assets/hmo-logos/<slug>.<ext>`.
-   - Keep original format if PNG/SVG/WEBP with transparency; otherwise convert to PNG.
-   - Skip anything that comes back as a favicon (<64px), placeholder, or 404 — leave that partner as text-only.
+- **Sign In** — ghost/text button → `/login`
+- **Sign Up** — primary (filled) button → `/signup`
 
-4. **Update `src/config/hmo-partners.ts`**
-   - Add `import` + `{ logo, website }` for every successfully sourced partner.
-   - Keep the `HmoPartner` interface and ordering intact.
-   - Any partner we couldn't source stays text-only (the existing UI already handles that gracefully).
+Keep them grouped to the right where the User icon currently sits. Logged-in state (User dropdown) is unchanged.
 
-5. **QA**
-   - Verify build has no missing-asset imports.
-   - Visit `/partners`, confirm new logos render at the correct size (max-h-14, object-contain, grayscale → color on hover) at 902×575 and ~375px.
-   - Confirm no broken images, no stretched logos, no oversized SVGs.
+### 2. Mobile top bar — `src/components/navigation/MobileTopBar.tsx`
 
-## Files touched
-- New asset files under `src/assets/hmo-logos/` (up to 24, however many we successfully source)
-- Edited: `src/config/hmo-partners.ts`
+Mirror the same change at mobile sizes so the Sign Up CTA is visible on the homepage on phones (current viewport 428px). If space is tight, show a compact `Sign In / Sign Up` split or a single primary "Sign Up" with a smaller "Sign In" link beside it. I'll confirm the exact treatment after reading the file, but the intent is: both options visible without opening a menu.
 
-## Unchanged
-- `src/pages/Partners.tsx` (UI already supports both logo and text-only modes)
-- M&H Eyewear strategic partner section
-- Any partner whose logo can't be cleanly sourced (stays text-only)
+### 3. Mobile bottom nav / drawer (`MobileBottomNav.tsx`, `MobileNav.tsx`)
 
-## Notes
-- Uses the existing Firecrawl connection.
-- No DB / migration changes — logos remain bundled assets via Vite imports for cache-busting and offline support.
+If either currently shows only "Sign In" for logged-out users, add a "Create account" entry next to it for consistency.
+
+## Out of scope
+
+- No changes to `/login` or `/signup` pages themselves.
+- No auth logic, routing, or backend changes.
+- Logged-in UX (User dropdown, admin link) untouched.
+
+## Visual intent
+
+Primary "Sign Up" uses the existing `hero`/`default` button variant so it reads as the recommended action; "Sign In" stays secondary (ghost/link) so returning users still find it instantly.
