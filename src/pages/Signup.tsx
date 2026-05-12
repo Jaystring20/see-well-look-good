@@ -30,6 +30,9 @@ const signupSchema = z.object({
     .regex(/[0-9]/, "Must include a number"),
   confirmPassword: z.string(),
   terms: z.literal(true, { errorMap: () => ({ message: "Please accept the terms" }) }),
+  dataConsent: z.literal(true, {
+    errorMap: () => ({ message: "Please confirm your consent to data collection" }),
+  }),
 }).refine((d) => d.password === d.confirmPassword, {
   path: ["confirmPassword"],
   message: "Passwords do not match",
@@ -42,6 +45,7 @@ type FormState = {
   password: string;
   confirmPassword: string;
   terms: boolean;
+  dataConsent: boolean;
 };
 
 const initialState: FormState = {
@@ -51,6 +55,7 @@ const initialState: FormState = {
   password: "",
   confirmPassword: "",
   terms: false,
+  dataConsent: false,
 };
 
 const calcStrength = (pw: string) => {
@@ -251,6 +256,10 @@ const Signup = () => {
               )}
 
               <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                <p className="text-xs text-muted-foreground -mb-1">
+                  Fields marked <span className="text-destructive font-semibold">*</span> are required for booking and clinical follow-up.
+                </p>
+
                 {/* Full name */}
                 <div className="space-y-1.5">
                   <Label htmlFor="fullName">Full name</Label>
@@ -273,14 +282,18 @@ const Signup = () => {
 
                 {/* Email */}
                 <div className="space-y-1.5">
-                  <Label htmlFor="email">Email</Label>
-                  <div className="relative">
+                  <Label htmlFor="email">
+                    Email <span className="text-destructive">*</span>
+                  </Label>
+                  <div className="relative rounded-md ring-1 ring-primary/20">
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="email"
                       type="email"
                       autoComplete="email"
                       placeholder="you@example.com"
+                      required
+                      aria-required="true"
                       className={`h-11 pl-10 focus-glow ${invitedEmail ? "bg-muted" : ""}`}
                       value={form.email}
                       onChange={(e) => setField("email", e.target.value)}
@@ -289,13 +302,18 @@ const Signup = () => {
                       aria-invalid={!!errors.email}
                     />
                   </div>
+                  <p className="text-[11px] text-muted-foreground">
+                    Required — used to confirm your appointments and send results.
+                  </p>
                   {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
                 </div>
 
                 {/* Phone */}
                 <div className="space-y-1.5">
-                  <Label htmlFor="phone">Phone</Label>
-                  <div className="relative flex">
+                  <Label htmlFor="phone">
+                    Phone <span className="text-destructive">*</span>
+                  </Label>
+                  <div className="relative flex rounded-md ring-1 ring-primary/20">
                     <span className="inline-flex items-center gap-1.5 rounded-l-md border border-r-0 border-input bg-muted px-3 text-sm text-muted-foreground">
                       <Phone className="h-3.5 w-3.5" /> +234
                     </span>
@@ -305,6 +323,8 @@ const Signup = () => {
                       inputMode="numeric"
                       autoComplete="tel-national"
                       placeholder="80 1234 5678"
+                      required
+                      aria-required="true"
                       className="h-11 rounded-l-none focus-glow"
                       value={form.phone}
                       onChange={(e) => setField("phone", e.target.value.replace(/[^\d\s]/g, ""))}
@@ -312,6 +332,9 @@ const Signup = () => {
                       aria-invalid={!!errors.phone}
                     />
                   </div>
+                  <p className="text-[11px] text-muted-foreground">
+                    Required — for appointment reminders via SMS/WhatsApp and clinical follow-up.
+                  </p>
                   {errors.phone && <p className="text-xs text-destructive">{errors.phone}</p>}
                 </div>
 
@@ -401,6 +424,43 @@ const Signup = () => {
                   </label>
                 </div>
                 {errors.terms && <p className="text-xs text-destructive">{errors.terms}</p>}
+
+                {/* Data collection & processing consent */}
+                <div className="rounded-lg border border-border bg-muted/40 p-4 space-y-3">
+                  <div className="flex items-start gap-2.5">
+                    <Checkbox
+                      id="dataConsent"
+                      checked={form.dataConsent}
+                      onCheckedChange={(c) => setField("dataConsent", c === true)}
+                      className="mt-0.5"
+                    />
+                    <label htmlFor="dataConsent" className="text-xs text-foreground leading-relaxed">
+                      <span className="font-semibold block mb-1.5">
+                        Data collection &amp; processing consent <span className="text-destructive">*</span>
+                      </span>
+                      <span className="text-muted-foreground">
+                        I consent to Soteria Eye Clinic collecting and processing the personal and
+                        health-related information I provide (including my name, email, phone number,
+                        appointment history, and clinical records) for the purposes of:
+                      </span>
+                      <ul className="list-disc pl-5 mt-1.5 space-y-0.5 text-muted-foreground">
+                        <li>booking and managing my eye-care appointments,</li>
+                        <li>sending appointment reminders and clinical results via email, SMS or WhatsApp,</li>
+                        <li>processing HMO/insurance claims where applicable, and</li>
+                        <li>improving the services Soteria provides to me.</li>
+                      </ul>
+                      <span className="block mt-2 text-muted-foreground">
+                        My data will be handled in line with Soteria's{" "}
+                        <Link to="/privacy" className="text-primary hover:underline">Privacy Policy</Link>{" "}
+                        and the Nigeria Data Protection Act. I understand I can withdraw consent or
+                        request deletion at any time by contacting Soteria.
+                      </span>
+                    </label>
+                  </div>
+                  {errors.dataConsent && (
+                    <p className="text-xs text-destructive pl-7">{errors.dataConsent}</p>
+                  )}
+                </div>
 
                 <Button
                   type="submit"
