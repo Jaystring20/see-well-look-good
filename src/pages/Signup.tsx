@@ -45,6 +45,7 @@ type FormState = {
   password: string;
   confirmPassword: string;
   terms: boolean;
+  dataConsent: boolean;
 };
 
 const initialState: FormState = {
@@ -54,6 +55,7 @@ const initialState: FormState = {
   password: "",
   confirmPassword: "",
   terms: false,
+  dataConsent: false,
 };
 
 const calcStrength = (pw: string) => {
