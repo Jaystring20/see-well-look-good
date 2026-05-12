@@ -29,6 +29,7 @@ import {
   UserCircle2,
   CalendarDays,
   User,
+  UserPlus,
 } from "lucide-react";
 import { useBranches } from "@/hooks/useBranches";
 import { useCreateAppointment, type Appointment } from "@/hooks/useAppointments";
