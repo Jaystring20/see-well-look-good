@@ -258,22 +258,61 @@ const Booking = () => {
       <div className="min-h-screen bg-background">
         <Navigation />
         <div className="pt-28 pb-16 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-md mx-auto">
-            <div className="rounded-2xl overflow-hidden gradient-hero text-primary-foreground p-8 text-center shadow-xl">
+          <div className="max-w-lg mx-auto">
+            <div className="rounded-2xl overflow-hidden gradient-hero text-primary-foreground p-8 sm:p-10 text-center shadow-xl">
+              <Badge variant="secondary" className="bg-primary-foreground/15 text-primary-foreground border-0 mb-4">
+                First time at Soteria?
+              </Badge>
               <div className="inline-flex p-4 rounded-full bg-primary-foreground/15 mb-4">
-                <LogIn className="h-10 w-10" />
+                <CalendarPlus className="h-10 w-10" />
               </div>
-              <h1 className="text-2xl font-display font-bold mb-3">Sign In to Book</h1>
-              <p className="text-primary-foreground/80 mb-6">
-                Your booking will be saved to your account so you can manage it later.
+              <h1 className="text-2xl sm:text-3xl font-display font-bold mb-3">
+                Book Your First Eye Exam
+              </h1>
+              <p className="text-primary-foreground/80 mb-7">
+                Create an account in seconds to book and manage your appointments. Already a patient? Sign in below.
               </p>
-              <div className="flex flex-col gap-2">
-                <Button size="lg" variant="secondary" asChild>
-                  <Link to="/login?redirect=/booking">Sign In</Link>
+
+              <div className="flex flex-col gap-3">
+                <Button size="lg" variant="secondary" className="font-semibold" asChild>
+                  <Link to="/signup?redirect=/booking">
+                    <UserPlus className="h-5 w-5 mr-2" />
+                    Create an Account
+                  </Link>
                 </Button>
-                <Button size="lg" variant="ghost" className="text-primary-foreground hover:bg-primary-foreground/10" asChild>
-                  <Link to="/signup?redirect=/booking">Create an Account</Link>
+
+                <div className="flex items-center gap-3 my-1 text-xs uppercase tracking-wider text-primary-foreground/60">
+                  <span className="h-px flex-1 bg-primary-foreground/20" />
+                  Already have an account?
+                  <span className="h-px flex-1 bg-primary-foreground/20" />
+                </div>
+
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+                  asChild
+                >
+                  <Link to="/login?redirect=/booking">
+                    <LogIn className="h-5 w-5 mr-2" />
+                    Sign In
+                  </Link>
                 </Button>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 mt-8 pt-6 border-t border-primary-foreground/15 text-[11px] sm:text-xs text-primary-foreground/80">
+                <div className="flex flex-col items-center gap-1.5">
+                  <ShieldCheck className="h-5 w-5" />
+                  <span>Secure account</span>
+                </div>
+                <div className="flex flex-col items-center gap-1.5">
+                  <CalendarPlus className="h-5 w-5" />
+                  <span>Save your bookings</span>
+                </div>
+                <div className="flex flex-col items-center gap-1.5">
+                  <Clock className="h-5 w-5" />
+                  <span>Under 30 seconds</span>
+                </div>
               </div>
             </div>
           </div>
