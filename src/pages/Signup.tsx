@@ -256,6 +256,10 @@ const Signup = () => {
               )}
 
               <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                <p className="text-xs text-muted-foreground -mb-1">
+                  Fields marked <span className="text-destructive font-semibold">*</span> are required for booking and clinical follow-up.
+                </p>
+
                 {/* Full name */}
                 <div className="space-y-1.5">
                   <Label htmlFor="fullName">Full name</Label>
@@ -278,14 +282,18 @@ const Signup = () => {
 
                 {/* Email */}
                 <div className="space-y-1.5">
-                  <Label htmlFor="email">Email</Label>
-                  <div className="relative">
+                  <Label htmlFor="email">
+                    Email <span className="text-destructive">*</span>
+                  </Label>
+                  <div className="relative rounded-md ring-1 ring-primary/20">
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="email"
                       type="email"
                       autoComplete="email"
                       placeholder="you@example.com"
+                      required
+                      aria-required="true"
                       className={`h-11 pl-10 focus-glow ${invitedEmail ? "bg-muted" : ""}`}
                       value={form.email}
                       onChange={(e) => setField("email", e.target.value)}
@@ -294,13 +302,18 @@ const Signup = () => {
                       aria-invalid={!!errors.email}
                     />
                   </div>
+                  <p className="text-[11px] text-muted-foreground">
+                    Required — used to confirm your appointments and send results.
+                  </p>
                   {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
                 </div>
 
                 {/* Phone */}
                 <div className="space-y-1.5">
-                  <Label htmlFor="phone">Phone</Label>
-                  <div className="relative flex">
+                  <Label htmlFor="phone">
+                    Phone <span className="text-destructive">*</span>
+                  </Label>
+                  <div className="relative flex rounded-md ring-1 ring-primary/20">
                     <span className="inline-flex items-center gap-1.5 rounded-l-md border border-r-0 border-input bg-muted px-3 text-sm text-muted-foreground">
                       <Phone className="h-3.5 w-3.5" /> +234
                     </span>
@@ -310,6 +323,8 @@ const Signup = () => {
                       inputMode="numeric"
                       autoComplete="tel-national"
                       placeholder="80 1234 5678"
+                      required
+                      aria-required="true"
                       className="h-11 rounded-l-none focus-glow"
                       value={form.phone}
                       onChange={(e) => setField("phone", e.target.value.replace(/[^\d\s]/g, ""))}
@@ -317,6 +332,9 @@ const Signup = () => {
                       aria-invalid={!!errors.phone}
                     />
                   </div>
+                  <p className="text-[11px] text-muted-foreground">
+                    Required — for appointment reminders via SMS/WhatsApp and clinical follow-up.
+                  </p>
                   {errors.phone && <p className="text-xs text-destructive">{errors.phone}</p>}
                 </div>
 
