@@ -425,6 +425,43 @@ const Signup = () => {
                 </div>
                 {errors.terms && <p className="text-xs text-destructive">{errors.terms}</p>}
 
+                {/* Data collection & processing consent */}
+                <div className="rounded-lg border border-border bg-muted/40 p-4 space-y-3">
+                  <div className="flex items-start gap-2.5">
+                    <Checkbox
+                      id="dataConsent"
+                      checked={form.dataConsent}
+                      onCheckedChange={(c) => setField("dataConsent", c === true)}
+                      className="mt-0.5"
+                    />
+                    <label htmlFor="dataConsent" className="text-xs text-foreground leading-relaxed">
+                      <span className="font-semibold block mb-1.5">
+                        Data collection &amp; processing consent <span className="text-destructive">*</span>
+                      </span>
+                      <span className="text-muted-foreground">
+                        I consent to Soteria Eye Clinic collecting and processing the personal and
+                        health-related information I provide (including my name, email, phone number,
+                        appointment history, and clinical records) for the purposes of:
+                      </span>
+                      <ul className="list-disc pl-5 mt-1.5 space-y-0.5 text-muted-foreground">
+                        <li>booking and managing my eye-care appointments,</li>
+                        <li>sending appointment reminders and clinical results via email, SMS or WhatsApp,</li>
+                        <li>processing HMO/insurance claims where applicable, and</li>
+                        <li>improving the services Soteria provides to me.</li>
+                      </ul>
+                      <span className="block mt-2 text-muted-foreground">
+                        My data will be handled in line with Soteria's{" "}
+                        <Link to="/privacy" className="text-primary hover:underline">Privacy Policy</Link>{" "}
+                        and the Nigeria Data Protection Act. I understand I can withdraw consent or
+                        request deletion at any time by contacting Soteria.
+                      </span>
+                    </label>
+                  </div>
+                  {errors.dataConsent && (
+                    <p className="text-xs text-destructive pl-7">{errors.dataConsent}</p>
+                  )}
+                </div>
+
                 <Button
                   type="submit"
                   variant="hero"
