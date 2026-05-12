@@ -1,22 +1,39 @@
 ## Goal
-On `/booking`, when a visitor isn't signed in, restyle the existing auth-gate so **first-time users clearly see and choose "Create an Account"** as the primary path, while returning patients can still sign in.
+Strengthen data collection on `/signup` by visually emphasizing **email** and **phone** as required, and adding an explicit **data consent** clause that the user must tick before their account is created.
 
-## Scope (UI only)
-File: `src/pages/Booking.tsx` — the `if (!isAuthenticated)` block (lines ~255–283). No routing, no auth logic, no DB changes.
+## Scope
+File: `src/pages/Signup.tsx` only. No DB or auth-flow changes — both fields are already validated as required in the zod schema.
 
 ## Changes
 
-1. **Reframe the gate as a two-path card**
-   - New heading: "Book Your First Eye Exam" (was "Sign In to Book").
-   - Sub-copy: "New to Soteria? Create an account in seconds to book and manage your appointments. Already a patient? Sign in below."
+1. **Mark Email & Phone as required (visual + a11y)**
+   - Append a red `*` to the "Email" and "Phone" labels.
+   - Add a small helper line under each: "Required — used to confirm your appointments and send results."
+   - Add `required` and `aria-required="true"` to both inputs.
+   - Add a subtle highlight ring on the field wrapper (e.g. `ring-1 ring-primary/20`) so they stand out vs. optional-looking fields.
+   - Add a one-line note at the top of the form: "Fields marked * are required for booking and clinical follow-up."
 
-2. **Promote Sign Up to the primary CTA**
-   - Primary button (large, gold/accent variant): **"Create an Account"** → `/signup?redirect=/booking` with a `UserPlus` icon and a small "First time" chip.
-   - Secondary button (outline / ghost on hero): **"Sign In"** → `/login?redirect=/booking`, smaller and below a divider labelled "Already have an account?".
+2. **Add a dedicated Data Consent checkbox (separate from Terms)**
+   - New field `dataConsent: boolean` in `FormState` and `signupSchema` (`z.literal(true, { errorMap: … "Please confirm consent to data collection" })`).
+   - Render below the existing Terms checkbox, in a bordered `bg-muted/40` panel so it reads as a formal clause:
+     > **Data collection & processing consent**
+     > I consent to Soteria Eye Clinic collecting and processing the personal and health-related information I provide (including name, email, phone number, appointment history, and clinical records) for the purposes of:
+     > - booking and managing my eye-care appointments,
+     > - sending appointment reminders and clinical results via email/SMS/WhatsApp,
+     > - processing HMO/insurance claims where applicable, and
+     > - improving the services Soteria provides to me.
+     > 
+     > My data will be handled in line with Soteria's [Privacy Policy](/privacy) and the Nigeria Data Protection Act. I understand I can withdraw consent or request deletion at any time by contacting Soteria.
+   - Show inline validation error if unchecked.
 
-3. **Add reassurance row** under the buttons (3 small items with icons): `ShieldCheck` "Secure account", `CalendarPlus` "Save your bookings", `Clock` "Takes under 30 seconds" — using existing lucide icons already imported.
-
-4. **Keep the gradient-hero card style** consistent with the rest of the booking page; widen card max-width slightly (`max-w-lg`) to fit the new content cleanly on the current 1007px viewport and stack vertically on mobile.
+3. **Submit guard**
+   - Existing `safeParse` already blocks submission until both `terms` and the new `dataConsent` are `true`; no extra logic needed beyond extending the schema and `initialState`.
 
 ## Out of scope
-- Guest booking flow, signup form changes, routing, profiles table, email templates.
+- Database column for storing consent timestamp (can be a follow-up if you want an audit trail).
+- Changes to the Booking page, Login page, or Google OAuth flow (Google sign-up bypasses this form — flag for follow-up if you also want consent captured there).
+- Copy translations.
+
+## Follow-up worth considering (ask after approval)
+- Persist `consent_given_at` + `consent_version` to the `profiles` table for compliance/audit.
+- Re-prompt for consent on Google sign-up users on first login.
