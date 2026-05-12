@@ -30,6 +30,9 @@ const signupSchema = z.object({
     .regex(/[0-9]/, "Must include a number"),
   confirmPassword: z.string(),
   terms: z.literal(true, { errorMap: () => ({ message: "Please accept the terms" }) }),
+  dataConsent: z.literal(true, {
+    errorMap: () => ({ message: "Please confirm your consent to data collection" }),
+  }),
 }).refine((d) => d.password === d.confirmPassword, {
   path: ["confirmPassword"],
   message: "Passwords do not match",
